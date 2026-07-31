@@ -4,18 +4,22 @@ This document outlines the planned direction for AI Commerce OS beyond the
 current release. For what's already shipped, see [`CHANGELOG.md`](./CHANGELOG.md)
 and [`IMPLEMENTATION_LOG.md`](./IMPLEMENTATION_LOG.md).
 
-## Known Architectural Note Carried Into Sprint 8
+## Known Architectural Note — RESOLVED in Sprint 8
 
-Orders are currently created directly from checkout with a `pending` status,
+Orders were previously created directly from checkout with a `pending` status,
 with inventory deducted immediately — a deliberate, temporary deviation from
 this project's otherwise strict "no order without confirmed payment"
-principle, made necessary because Payments doesn't exist yet. Sprint 8 will
-need to reconcile this explicitly, most likely by having a failed payment
-trigger order cancellation and inventory restoration.
+principle, made necessary because Payments didn't exist yet.
+
+**This is now resolved.** Sprint 8 (Payment Processing) delivers the actual
+reconciliation: a successful payment moves its order to `paid`; a failed
+payment cancels the order and restores every deducted item's inventory,
+verified for both single-item and multi-item orders. See
+[`IMPLEMENTATION_LOG.md`](./IMPLEMENTATION_LOG.md) for the full detail.
 
 ## Planned Sprints
 
-### Sprint 8 — Payments
+### Sprint 8 — Payment Processing ✅ Complete
 - Payment intent creation and confirmation
 - Reconciling order status with real payment confirmation (see note above)
 - Handling payment failure: order cancellation and inventory restoration

@@ -7,6 +7,33 @@ and this project follows sprint-based versioning (each completed sprint bumps
 the minor version) rather than strict [Semantic Versioning](https://semver.org/)
 pre-1.0.
 
+## [0.8.0] — Payment Processing
+
+### Added
+- Payment model (the Payment Intent itself) with a unique idempotency key and
+  a partial unique index guaranteeing at most one successful payment per order
+- Append-only PaymentAudit trail for every payment lifecycle event
+- Mock Payment Gateway implementing a provider-agnostic contract — a real
+  Stripe/Razorpay/PayPal adapter can be swapped in with zero business-logic
+  changes
+- Idempotent payment intent creation and idempotent payment confirmation
+- Full success/failure reconciliation: a successful payment moves its order
+  to paid; a failed payment cancels the order and restores every deducted
+  item's inventory (single- and multi-item orders both verified)
+- Payment history and full audit trail lookup, scoped to the owning customer
+
+### Fixed
+- `createPaymentIntent`'s idempotency check did not originally verify that a
+  matched existing payment belonged to the same user — a global-uniqueness
+  idempotency-key collision could otherwise have leaked one user's payment
+  details to another. Fixed and verified with a dedicated cross-user
+  collision test before this was published.
+
+### Resolved
+- The architectural tension flagged at the end of Sprint 7 (orders created
+  directly from checkout with immediate inventory deduction, pending
+  Payments' existence) — this sprint delivers the actual reconciliation.
+
 ## [0.7.0] — Orders Management
 
 ### Added

@@ -37,6 +37,7 @@ This project is built incrementally, sprint by sprint, with each sprint's scope,
 - **Inventory Management** — stock/reserved/available quantity tracking, atomic stock adjustments, a full append-only audit trail, low-stock detection, single-warehouse architecture designed for future multi-warehouse support
 - **Shopping Cart** — add/update/remove items, automatic live-price total calculation, inventory validation before every change, one cart per user
 - **Order Management** — order creation from cart, unique order number generation, frozen product/price/address snapshots at the moment of purchase, a validated order status workflow, customer order history, admin order management
+- **Payment Processing** — idempotent payment intent creation and confirmation, a provider-agnostic Mock Payment Gateway (Stripe-ready architecture), full success/failure reconciliation with Orders and Inventory (successful payment → order paid; failed payment → order cancelled + inventory restored), an append-only payment audit trail, and payment history
 
 See [`IMPLEMENTATION_LOG.md`](./IMPLEMENTATION_LOG.md) for the complete file-by-file build record of every module above.
 
@@ -94,7 +95,8 @@ Routes → Controller → Service → Repository → Model
 │   │   ├── products/
 │   │   ├── inventory/
 │   │   ├── cart/
-│   │   └── orders/
+│   │   ├── orders/
+│   │   └── payments/
 │   ├── utils/                  # Shared helpers (ApiError, ApiResponse, asyncHandler)
 │   ├── docs/                    # OpenAPI spec, Postman collection/environment
 │   └── logs/                    # Runtime logs (gitignored)
@@ -130,7 +132,7 @@ Each module under `src/modules/<name>/` consistently follows the same internal f
 | 5 | Inventory Management | ✅ Complete |
 | 6 | Shopping Cart | ✅ Complete |
 | 7 | Orders Management | ✅ Complete |
-| 8 | Payments | ⬜ Planned |
+| 8 | Payment Processing | ✅ Complete |
 | 9 | Reviews & Ratings | ⬜ Planned |
 | 10 | Notifications | ⬜ Planned |
 | 11 | AI Gateway | ⬜ Planned |
