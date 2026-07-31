@@ -1,0 +1,79 @@
+{
+  "root": true,
+  "env": {
+    "node": true,
+    "es2022": true
+  },
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+  },
+  "extends": ["eslint:recommended", "prettier"],
+  "plugins": ["import"],
+  "rules": {
+    "no-console": "warn",
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_|^next$" }],
+    "prefer-const": "error",
+    "no-var": "error",
+    "eqeqeq": ["error", "always"],
+    "import/no-cycle": "warn",
+    "import/no-restricted-paths": [
+      "error",
+      {
+        "zones": [
+          {
+            "target": "./src/modules/!(auth)/**/*",
+            "from": "./src/modules/auth/**/*.repository.js",
+            "message": "Cross-module repository imports are forbidden (BEB Section 3 / ADR #2). Call the owning module's service layer instead."
+          },
+          {
+            "target": "./src/modules/!(users)/**/*",
+            "from": "./src/modules/users/**/*.repository.js",
+            "message": "Cross-module repository imports are forbidden (BEB Section 3 / ADR #2). Call the owning module's service layer instead."
+          },
+          {
+            "target": "./src/modules/!(products)/**/*",
+            "from": "./src/modules/products/**/*.repository.js",
+            "message": "Cross-module repository imports are forbidden (BEB Section 3 / ADR #2). Call the owning module's service layer instead."
+          }
+        ]
+      }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "bcrypt",
+            "message": "Import bcrypt only inside src/modules/auth/password.service.js. Every other file must use its hashPassword/comparePassword/needsRehash exports instead of calling bcrypt directly."
+          },
+          {
+            "name": "jsonwebtoken",
+            "message": "Import jsonwebtoken only inside src/modules/auth/jwt.service.js. Every other file must use its generateAccessToken/verifyAccessToken/generateRefreshToken/verifyRefreshToken exports instead of calling jsonwebtoken directly."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/modules/auth/password.service.js"],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    },
+    {
+      "files": ["src/modules/auth/jwt.service.js"],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    },
+    {
+      "files": ["tests/**/*.test.js"],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "ignorePatterns": ["node_modules/", "src/logs/", "src/uploads/"]
+}

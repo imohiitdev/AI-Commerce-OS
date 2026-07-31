@@ -1,0 +1,37 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    container_name: ai-commerce-os-backend
+    ports:
+      - '5000:5000'
+    env_file:
+      - .env
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/ai_commerce_os
+    volumes:
+      - ./src:/app/src
+      - ./server.js:/app/server.js
+    depends_on:
+      - mongo
+    networks:
+      - ai-commerce-os-network
+
+  mongo:
+    image: mongo:7
+    container_name: ai-commerce-os-mongo
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - ai-commerce-os-network
+
+networks:
+  ai-commerce-os-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
