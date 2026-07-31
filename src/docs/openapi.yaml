@@ -1,0 +1,269 @@
+openapi: 3.1.0
+info:
+  title: AI Commerce OS — Authentication API
+  version: 1.0.0
+  description: >
+    Authentication module endpoints, per the REST API Specification
+    (RAS) Section 4. This document covers ONLY endpoints actually
+    mounted and reachable in the current implementation
+    (src/modules/auth/auth.routes.js, mounted at /api/v1/auth in
+    src/app.js). The RAS documents additional endpoints
+    (forgot-password, reset-password, verify-email,
+    resend-verification, profile) whose service-layer logic exists
+    but which are NOT yet wired to a route — they are intentionally
+    excluded here rather than documented as if callable. See
+    docs/engineering/authentication-retrospective.md for the full
+    status.
+servers:
+  - url: http://localhost:5000/api/v1/auth
+    description: Local development
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Short-lived access token, obtained from /register, /login, or /refresh.
+    refreshCookie:
+      type: apiKey
+      in: cookie
+      name: refreshToken
+      description: >
+        HttpOnly, Secure (in production), SameSite=Strict cookie,
+        scoped to /api/v1/auth. Set automatically by /register,
+        /login, and /refresh. Never accessible to client-side JS.
+
+  schemas:
+    SuccessEnvelope:
+      type: object
+      required: [success, data, meta]
+      properties:
+        success: { type: boolean, enum: [true] }
+        data: { type: object }
+        meta:
+          type: object
+          properties:
+            requestId: { type: string }
+            timestamp: { type: string, format: date-time }
+
+    ErrorEnvelope:
+      type: object
+      required: [success, error, meta]
+      properties:
+        success: { type: boolean, enum: [false] }
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            details:
+              type: array
+              items:
+                type: object
+                properties:
+                  field: { type: string }
+                  message: { type: string }
+        meta:
+          type: object
+          properties:
+            requestId: { type: string }
+            timestamp: { type: string, format: date-time }
+
+    UserProfileDto:
+      type: object
+      properties:
+        id: { type: string }
+        email: { type: string, format: email }
+        name: { type: string }
+        role: { type: string, enum: [customer, admin] }
+        emailVerified: { type: boolean }
+        isActive: { type: boolean }
+        createdAt: { type: string, format: date-time }
+
+    RegisterInput:
+      type: object
+      required: [email, password, name]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, minLength: 8, description: "Must contain at least one letter and one number." }
+        name: { type: string, maxLength: 100 }
+
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string }
+
+    ChangePasswordInput:
+      type: object
+      required: [currentPassword, newPassword]
+      properties:
+        currentPassword: { type: string }
+        newPassword: { type: string, minLength: 8 }
+
+paths:
+  /register:
+    post:
+      summary: Register a new customer account
+      operationId: registerUser
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RegisterInput' }
+      responses:
+        '201':
+          description: Account created; access token returned, refresh token cookie set.
+          headers:
+            Set-Cookie:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          user: { $ref: '#/components/schemas/UserProfileDto' }
+                          accessToken: { type: string }
+        '400':
+          description: Validation error.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+        '409':
+          description: EMAIL_ALREADY_EXISTS
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+
+  /login:
+    post:
+      summary: Authenticate and start a session
+      operationId: loginUser
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginInput' }
+      responses:
+        '200':
+          description: Authenticated; access token returned, refresh token cookie set.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          user: { $ref: '#/components/schemas/UserProfileDto' }
+                          accessToken: { type: string }
+        '401':
+          description: INVALID_CREDENTIALS (identical for wrong email or wrong password, anti-enumeration).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+        '403':
+          description: ACCOUNT_DEACTIVATED
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+
+  /refresh:
+    post:
+      summary: Rotate the refresh token and issue a new access token
+      operationId: refreshToken
+      security:
+        - refreshCookie: []
+      responses:
+        '200':
+          description: New access token issued; refresh token cookie rotated.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          accessToken: { type: string }
+        '401':
+          description: >
+            INVALID_REFRESH_TOKEN (missing/malformed/expired/unrecognized) or
+            REFRESH_TOKEN_REVOKED (reuse of an already-rotated-out token —
+            triggers full session-family revocation server-side).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+
+  /logout:
+    post:
+      summary: End the current session (idempotent)
+      operationId: logoutUser
+      security:
+        - refreshCookie: []
+      responses:
+        '200':
+          description: Always succeeds, even with no active session cookie.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SuccessEnvelope' }
+
+  /logout-all:
+    post:
+      summary: End every active session for the authenticated user
+      operationId: logoutAllDevices
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: All sessions revoked.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SuccessEnvelope' }
+        '401':
+          description: UNAUTHORIZED — missing/invalid access token.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+
+  /change-password:
+    patch:
+      summary: Change the authenticated user's password
+      operationId: changePassword
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ChangePasswordInput' }
+      responses:
+        '200':
+          description: Password changed; all sessions revoked as a security precaution.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SuccessEnvelope' }
+        '400':
+          description: INVALID_CURRENT_PASSWORD or VALIDATION_ERROR.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+        '401':
+          description: UNAUTHORIZED — missing/invalid access token.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }

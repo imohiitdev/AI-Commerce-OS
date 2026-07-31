@@ -1,0 +1,179 @@
+{
+  "info": {
+    "name": "AI Commerce OS — Authentication",
+    "description": "Authentication module requests. See the 'Live Endpoints' folder for what actually works against the running server, and 'Not Yet Wired' for endpoints whose service logic exists but have no route yet (will 404 if run) — see docs/engineering/authentication-retrospective.md for full status.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Live Endpoints",
+      "item": [
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "const body = pm.response.json();",
+                  "pm.test('accessToken present', function () { pm.expect(body.data.accessToken).to.be.a('string'); });",
+                  "if (body.data && body.data.accessToken) { pm.environment.set('accessToken', body.data.accessToken); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\",\n  \"name\": \"Test User\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/register", "host": ["{{baseUrl}}"], "path": ["register"] },
+            "description": "Creates a new account. Sets the refreshToken cookie automatically (Postman's cookie jar handles this). Response returns accessToken, saved to {{accessToken}} by the test script."
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "if (body.data && body.data.accessToken) { pm.environment.set('accessToken', body.data.accessToken); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/login", "host": ["{{baseUrl}}"], "path": ["login"] },
+            "description": "Authenticates and starts a session. Anti-enumeration: wrong password and nonexistent email return an identical error."
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "if (body.data && body.data.accessToken) { pm.environment.set('accessToken', body.data.accessToken); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": { "mode": "raw", "raw": "" },
+            "url": { "raw": "{{baseUrl}}/refresh", "host": ["{{baseUrl}}"], "path": ["refresh"] },
+            "description": "No body needed — relies entirely on the refreshToken cookie set by Register/Login (ensure Postman's cookie jar is enabled for {{baseUrl}}). Rotates the refresh token; reusing an old one after this will return REFRESH_TOKEN_REVOKED."
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/logout", "host": ["{{baseUrl}}"], "path": ["logout"] },
+            "description": "Idempotent — succeeds even with no active session cookie present."
+          }
+        },
+        {
+          "name": "Logout All Devices",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/logout-all", "host": ["{{baseUrl}}"], "path": ["logout-all"] },
+            "description": "Requires a valid access token. Revokes every session for this account, including any other logged-in devices."
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"{{testPassword}}\",\n  \"newPassword\": \"{{newTestPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/change-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["change-password"]
+            },
+            "description": "Requires a valid access token. A wrong currentPassword returns INVALID_CURRENT_PASSWORD (400), not a generic validation error. Revokes all sessions on success — you will need to log in again after running this."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Not Yet Wired (Service Layer Only — WILL 404)",
+      "description": "These three requests exercise real, tested service-layer code (emailVerification.service.js, forgotPassword.service.js), but no route/controller currently exposes them over HTTP. Running these against the live server will return a 404 ROUTE_NOT_FOUND. Included per explicit request so the collection matches the full RAS-documented contract, not silently omitted — see docs/engineering/authentication-retrospective.md for the wiring status.",
+      "item": [
+        {
+          "name": "Forgot Password [NOT WIRED]",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{testEmail}}\"\n}" },
+            "url": {
+              "raw": "{{baseUrl}}/forgot-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["forgot-password"]
+            },
+            "description": "NOT WIRED. forgotPassword.service.js's initiatePasswordReset() exists and is tested, but no route calls it yet."
+          }
+        },
+        {
+          "name": "Reset Password [NOT WIRED]",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{resetToken}}\",\n  \"newPassword\": \"{{newTestPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/reset-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["reset-password"]
+            },
+            "description": "NOT WIRED. forgotPassword.service.js's resetPassword() exists and is tested, but no route calls it yet."
+          }
+        },
+        {
+          "name": "Verify Email [NOT WIRED]",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"token\": \"{{verificationToken}}\"\n}" },
+            "url": {
+              "raw": "{{baseUrl}}/verify-email",
+              "host": ["{{baseUrl}}"],
+              "path": ["verify-email"]
+            },
+            "description": "NOT WIRED. emailVerification.service.js's verifyEmail() exists and is tested, but no route calls it yet."
+          }
+        }
+      ]
+    }
+  ]
+}
