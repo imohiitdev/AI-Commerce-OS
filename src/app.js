@@ -21,6 +21,7 @@ import productsRoutes, {
 import inventoryRoutes from './modules/inventory/inventory.routes.js';
 import cartRoutes from './modules/cart/cart.routes.js';
 import orderRoutes, { adminRouter as ordersAdminRoutes } from './modules/orders/order.routes.js';
+import paymentRoutes from './modules/payments/payment.routes.js';
 
 const app = express();
 
@@ -51,6 +52,7 @@ app.use('/api/v1/admin/inventory', inventoryRoutes);
 app.use('/api/v1/cart', cartRoutes);
 app.use('/api/v1/orders', orderRoutes);
 app.use('/api/v1/admin/orders', ordersAdminRoutes);
+app.use('/api/v1/payments', paymentRoutes);
 
 // --- 404 + Centralized Error Handler (must be registered last) ---
 app.use(notFoundMiddleware);
