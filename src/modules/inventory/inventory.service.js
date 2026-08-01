@@ -17,6 +17,9 @@ import {
   toStockAdjustmentDto,
   STOCK_ADJUSTMENT_REASON,
 } from './inventory.types.js';
+import { getProductByIdAdmin } from '../products/products.service.js';
+import { eventBus } from '../../events/eventBus.service.js';
+import { DOMAIN_EVENTS } from '../../events/eventBus.types.js';
 import { ApiError, NotFoundError } from '../../utils/ApiError.js';
 import { ERROR_CODES } from '../../constants/errorCodes.js';
 import { HTTP_STATUS } from '../../constants/httpStatus.js';
@@ -100,6 +103,43 @@ export async function adjustStock(inventoryId, { delta, reason, actorUserId = nu
     before: before.stockQuantity,
     actorUserId,
   });
+
+  // Additive only — see auth.service.js's register() for the same
+  // pattern. Two deliberately narrow conditions, not "any adjustment":
+  //
+  // INVENTORY_LOW_STOCK only fires when CROSSING into low stock (was
+  // above threshold, now at or below it) — not on every subsequent
+  // decrease while already low, which would otherwise alert-fatigue an
+  // admin for the same ongoing situation.
+  const crossedIntoLowStock =
+    delta < 0 &&
+    before.stockQuantity > before.lowStockThreshold &&
+    updated.stockQuantity <= updated.lowStockThreshold;
+  if (crossedIntoLowStock) {
+    getProductByIdAdmin(updated.productId)
+      .then((product) =>
+        eventBus.publish(DOMAIN_EVENTS.INVENTORY_LOW_STOCK, {
+          productId: updated.productId,
+          productName: product.name,
+          sku: updated.sku,
+          availableQuantity: updated.stockQuantity - updated.reservedQuantity,
+          threshold: updated.lowStockThreshold,
+          adminEmail: process.env.ADMIN_NOTIFICATION_EMAIL,
+        }),
+      )
+      .catch(() => {});
+  }
+
+  // INVENTORY_RESTORED only fires for a CORRECTION-reasoned increase —
+  // this is specifically what Payment's failure-triggered restoration
+  // uses (see payment.service.js's restoreInventoryForOrder), not a
+  // normal RESTOCK from a supplier delivery, which is a completely
+  // different business event with no notification need.
+  if (delta > 0 && reason === STOCK_ADJUSTMENT_REASON.CORRECTION) {
+    eventBus
+      .publish(DOMAIN_EVENTS.INVENTORY_RESTORED, { productId: updated.productId })
+      .catch(() => {});
+  }
 
   return toInventoryDto(updated);
 }

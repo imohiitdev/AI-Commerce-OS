@@ -10,6 +10,8 @@ import { toUserProfileDto } from './auth.types.js';
 import { ApiError, NotFoundError } from '../../utils/ApiError.js';
 import { ERROR_CODES } from '../../constants/errorCodes.js';
 import { HTTP_STATUS } from '../../constants/httpStatus.js';
+import { eventBus } from '../../events/eventBus.service.js';
+import { DOMAIN_EVENTS } from '../../events/eventBus.types.js';
 
 const VERIFICATION_TOKEN_TTL_MS = 24 * 60 * 60 * 1000;
 
@@ -30,6 +32,18 @@ export async function initiateEmailVerification(userId) {
   const expiresAt = new Date(Date.now() + VERIFICATION_TOKEN_TTL_MS);
 
   await setEmailVerificationToken(userId, hashToken(rawToken), expiresAt);
+
+  // Additive only — see auth.service.js's register() for the same
+  // pattern and reasoning. Reuses CORS_ORIGIN as the frontend base URL
+  // since no dedicated FRONTEND_URL config exists yet.
+  eventBus
+    .publish(DOMAIN_EVENTS.EMAIL_VERIFICATION_REQUESTED, {
+      userId,
+      email: user.email,
+      name: user.name,
+      verificationUrl: `${process.env.CORS_ORIGIN}/verify-email?token=${rawToken}`,
+    })
+    .catch(() => {});
 
   return { token: rawToken, expiresAt };
 }

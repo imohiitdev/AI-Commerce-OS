@@ -12,6 +12,8 @@ import { toUserProfileDto } from './auth.types.js';
 import { ApiError, AuthError } from '../../utils/ApiError.js';
 import { ERROR_CODES } from '../../constants/errorCodes.js';
 import { HTTP_STATUS } from '../../constants/httpStatus.js';
+import { eventBus } from '../../events/eventBus.service.js';
+import { DOMAIN_EVENTS } from '../../events/eventBus.types.js';
 
 export async function register({ email, password, name, deviceInfo = null }) {
   const existing = await findByEmail(email);
@@ -31,6 +33,19 @@ export async function register({ email, password, name, deviceInfo = null }) {
     userId: userDoc._id.toString(),
     deviceInfo,
   });
+
+  // Additive only: publishes a domain event for the Notification
+  // Platform (and any future subscriber) to react to. eventBus.publish
+  // never rejects by design, but .catch() is kept as defense in depth
+  // so registration itself could never be affected even in an
+  // unforeseen edge case.
+  eventBus
+    .publish(DOMAIN_EVENTS.USER_REGISTERED, {
+      userId: userDoc._id.toString(),
+      email: userDoc.email,
+      name: userDoc.name,
+    })
+    .catch(() => {});
 
   return { user: toUserProfileDto(userDoc), accessToken, refreshToken };
 }

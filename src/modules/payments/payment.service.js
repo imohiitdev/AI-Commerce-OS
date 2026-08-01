@@ -22,6 +22,9 @@ import { getOrderByIdAdmin, updateOrderStatus } from '../orders/order.service.js
 import { getInventoryForProduct, adjustStock } from '../inventory/inventory.service.js';
 import { STOCK_ADJUSTMENT_REASON } from '../inventory/inventory.types.js';
 import { ORDER_STATUS } from '../orders/order.types.js';
+import { getProfile } from '../users/users.service.js';
+import { eventBus } from '../../events/eventBus.service.js';
+import { DOMAIN_EVENTS } from '../../events/eventBus.types.js';
 import { ApiError, NotFoundError } from '../../utils/ApiError.js';
 import { ERROR_CODES } from '../../constants/errorCodes.js';
 import { HTTP_STATUS } from '../../constants/httpStatus.js';
@@ -210,6 +213,24 @@ export async function confirmPayment(userId, paymentId) {
       detail: { newOrderStatus },
     });
 
+    // Additive only — see auth.service.js's register() for the same
+    // pattern. Both lookups (order, profile) are wrapped together so a
+    // failure gathering notification data can never affect a payment
+    // that has already succeeded.
+    Promise.all([getOrderByIdAdmin(payment.orderId.toString()), getProfile(userId)])
+      .then(([orderForNotify, profile]) =>
+        eventBus.publish(DOMAIN_EVENTS.PAYMENT_SUCCEEDED, {
+          userId,
+          paymentId: payment._id.toString(),
+          email: profile.email,
+          name: profile.name,
+          orderNumber: orderForNotify.orderNumber,
+          amount: succeeded.amount,
+          currency: succeeded.currency,
+        }),
+      )
+      .catch(() => {});
+
     return toPaymentDto(succeeded);
   }
 
@@ -234,6 +255,22 @@ export async function confirmPayment(userId, paymentId) {
 
   const order = await getOrderByIdAdmin(payment.orderId.toString());
   await restoreInventoryForOrder(order);
+
+  // Additive only — see auth.service.js's register() for the same
+  // pattern. Reuses the `order` already fetched above rather than a
+  // second lookup.
+  getProfile(userId)
+    .then((profile) =>
+      eventBus.publish(DOMAIN_EVENTS.PAYMENT_FAILED, {
+        userId,
+        paymentId: payment._id.toString(),
+        email: profile.email,
+        name: profile.name,
+        orderNumber: order.orderNumber,
+        reason: gatewayResult.failureReason,
+      }),
+    )
+    .catch(() => {});
 
   return toPaymentDto(failed);
 }

@@ -15,6 +15,9 @@ import { ApiError, NotFoundError } from '../../utils/ApiError.js';
 import { ERROR_CODES } from '../../constants/errorCodes.js';
 import { HTTP_STATUS } from '../../constants/httpStatus.js';
 import { logger } from '../../config/logger.js';
+import { getProfile } from '../users/users.service.js';
+import { eventBus } from '../../events/eventBus.service.js';
+import { DOMAIN_EVENTS } from '../../events/eventBus.types.js';
 
 /**
  * order.service.js
@@ -182,6 +185,30 @@ export async function createOrderFromCart(userId, { shippingAddress, billingAddr
     });
 
     await clearCustomerCart(userId);
+
+    // Additive only — see auth.service.js's register() for the same
+    // pattern. The profile lookup itself is also wrapped: even a
+    // failure fetching the customer's email/name for the notification
+    // must never affect an order that has already been successfully
+    // created.
+    getProfile(userId)
+      .then((profile) =>
+        eventBus.publish(DOMAIN_EVENTS.ORDER_CREATED, {
+          userId,
+          orderId: order._id.toString(),
+          email: profile.email,
+          name: profile.name,
+          orderNumber: order.orderNumber,
+          items: orderItems.map((item) => ({
+            name: item.nameSnapshot,
+            quantity: item.quantity,
+            priceSnapshot: item.priceSnapshot,
+          })),
+          totalAmount: order.totalAmount,
+          currency: order.currency,
+        }),
+      )
+      .catch(() => {});
 
     return toOrderDto(order);
   } catch (err) {
