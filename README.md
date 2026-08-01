@@ -38,6 +38,7 @@ This project is built incrementally, sprint by sprint, with each sprint's scope,
 - **Shopping Cart** — add/update/remove items, automatic live-price total calculation, inventory validation before every change, one cart per user
 - **Order Management** — order creation from cart, unique order number generation, frozen product/price/address snapshots at the moment of purchase, a validated order status workflow, customer order history, admin order management
 - **Payment Processing** — idempotent payment intent creation and confirmation, a provider-agnostic Mock Payment Gateway (Stripe-ready architecture), full success/failure reconciliation with Orders and Inventory (successful payment → order paid; failed payment → order cancelled + inventory restored), an append-only payment audit trail, and payment history
+- **Event-Driven Notification Platform** — an internal Event Bus (publish/subscribe with per-subscriber failure isolation) decoupling business modules from notification delivery entirely; a multi-channel-ready Notification Platform (Email live via NodeMailer, architected for SMS/WhatsApp/Push/Slack/Discord/Webhooks/Teams); 8 reusable templates; queue-ready synchronous delivery with automatic retry and full history; customer and admin HTTP views; all 9 in-scope business events (registration, email verification, password reset, order created/cancelled, payment succeeded/failed, low stock, inventory restored) genuinely wired end-to-end
 
 See [`IMPLEMENTATION_LOG.md`](./IMPLEMENTATION_LOG.md) for the complete file-by-file build record of every module above.
 
@@ -88,6 +89,7 @@ Routes → Controller → Service → Repository → Model
 ├── src/
 │   ├── config/                # Env loading, DB connection, logger
 │   ├── constants/              # HTTP status codes, error codes
+│   ├── events/                  # Internal Event Bus (publish/subscribe)
 │   ├── middlewares/            # Cross-cutting request middleware
 │   ├── modules/                 # One folder per business module
 │   │   ├── auth/
@@ -96,7 +98,8 @@ Routes → Controller → Service → Repository → Model
 │   │   ├── inventory/
 │   │   ├── cart/
 │   │   ├── orders/
-│   │   └── payments/
+│   │   ├── payments/
+│   │   └── notifications/
 │   ├── utils/                  # Shared helpers (ApiError, ApiResponse, asyncHandler)
 │   ├── docs/                    # OpenAPI spec, Postman collection/environment
 │   └── logs/                    # Runtime logs (gitignored)
@@ -133,8 +136,8 @@ Each module under `src/modules/<name>/` consistently follows the same internal f
 | 6 | Shopping Cart | ✅ Complete |
 | 7 | Orders Management | ✅ Complete |
 | 8 | Payment Processing | ✅ Complete |
-| 9 | Reviews & Ratings | ⬜ Planned |
-| 10 | Notifications | ⬜ Planned |
+| 9 | Event-Driven Notification Platform | ✅ Complete |
+| 10 | Reviews & Ratings | ⬜ Planned |
 | 11 | AI Gateway | ⬜ Planned |
 | 12 | Automation Gateway (n8n / Zapier) | ⬜ Planned |
 | 13 | Deployment & Monitoring | ⬜ Planned |
@@ -200,6 +203,9 @@ Copy `.env.example` to `.env` and fill in real values. **Never commit the real `
 | `CLOUDINARY_API_SECRET` | Future | Reserved for real image upload support |
 | `CLAUDE_API_KEY` | Future | Reserved for the AI Gateway sprint |
 | `N8N_WEBHOOK_SECRET` | Future | Reserved for the Automation Gateway sprint |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` / `SMTP_USER` / `SMTP_PASS` | Yes (for real email) | NodeMailer SMTP configuration for the Notification Platform |
+| `SMTP_FROM_ADDRESS` | No | Default "from" address for outgoing email |
+| `ADMIN_NOTIFICATION_EMAIL` | Yes (for low-stock alerts) | Recipient for low-stock admin alerts |
 
 ## API Documentation
 

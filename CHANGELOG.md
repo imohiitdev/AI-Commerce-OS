@@ -7,6 +7,44 @@ and this project follows sprint-based versioning (each completed sprint bumps
 the minor version) rather than strict [Semantic Versioning](https://semver.org/)
 pre-1.0.
 
+## [0.9.0] — Event-Driven Notification Platform
+
+### Added
+- Internal Event Bus (`src/events/`): synchronous, in-process publish/subscribe
+  with per-subscriber failure isolation — one failing or slow subscriber can
+  never affect another or propagate back to the publisher
+- A complete, standalone Notification Platform (`src/modules/notifications/`):
+  - Provider-agnostic architecture (current channel: Email via NodeMailer;
+    architecture ready for SMS, WhatsApp, Push, Slack, Discord, Webhooks,
+    Microsoft Teams without changing business logic)
+  - Synchronous, queue-ready Notification Queue abstraction
+  - 8 reusable templates (welcome, verify email, reset password, payment
+    success/failed, order confirmation, order cancelled, low stock alert),
+    each with real enforced data validation and HTML-escaping
+  - Idempotent-safe delivery with bounded automatic retry and full
+    notification history (recipient, channel, provider, template, status,
+    error, delivery attempt count)
+  - Customer self-service history view and admin-only full-history and
+    single-notification detail views
+  - Dedicated OpenAPI 3.1 documentation, genuinely schema-validated
+- Event-publishing wiring into all 4 previously-completed modules (Auth,
+  Orders, Payments, Inventory) — 9 domain events now genuinely trigger the
+  right notification, each wired as the smallest possible additive,
+  defensively-wrapped line with no existing business logic altered
+- `ADMIN_NOTIFICATION_EMAIL` and SMTP configuration added to `.env.example`
+- `nodemailer` added as a dependency
+
+### Design decisions worth noting
+- Business modules publish plain domain events and have no awareness of the
+  Notification Platform's existence — a stronger decoupling than a direct
+  service call, approved as an architectural enhancement before
+  implementation began
+- A failed order cancellation triggered by a payment failure does not also
+  trigger a separate, redundant "order cancelled" notification — only a
+  genuine admin-direct cancellation does
+- A low-stock alert only fires when stock first crosses the threshold, not
+  on every subsequent decrease while already low
+
 ## [0.8.0] — Payment Processing
 
 ### Added

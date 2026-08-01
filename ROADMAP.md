@@ -24,13 +24,19 @@ verified for both single-item and multi-item orders. See
 - Reconciling order status with real payment confirmation (see note above)
 - Handling payment failure: order cancellation and inventory restoration
 
-### Sprint 9 — Reviews & Ratings
+### Sprint 9 — Event-Driven Notification Platform ✅ Complete
+- Internal Event Bus (publish/subscribe, per-subscriber failure isolation)
+- Multi-channel-ready Notification Platform (Email live via NodeMailer;
+  SMS/WhatsApp/Push/Slack/Discord/Webhooks/Teams architected for, not yet
+  implemented)
+- 8 reusable templates, queue-ready synchronous delivery with retry, full
+  notification history, admin + customer HTTP views
+- All 9 in-scope domain events wired into Auth, Orders, Payments, and
+  Inventory
+
+### Sprint 10 — Reviews & Ratings
 - Product reviews tied to verified purchases (via Orders)
 - Rating aggregation on products
-
-### Sprint 10 — Notifications
-- Transactional email/notification triggers (order confirmation, status
-  changes, low stock alerts)
 
 ### Sprint 11 — AI Gateway
 - Claude API integration for AI-assisted commerce features
