@@ -1,0 +1,217 @@
+openapi: 3.1.0
+info:
+  title: AI Commerce OS — Notification Platform API
+  version: 1.0.0
+  description: >
+    Notification Platform endpoints (Sprint 9): the customer
+    self-service history view and the admin-only full-history and
+    single-detail views. This is a SEPARATE document from
+    src/docs/openapi.yaml rather than an extension of it — that file's
+    own title ("Authentication API") and server URL
+    (/api/v1/auth) are hardcoded to the Authentication module
+    specifically, so folding unrelated endpoints into it would be
+    actively misleading rather than merely incomplete. See
+    IMPLEMENTATION_LOG.md's Sprint 9 entry for the full reasoning.
+
+    Note: this document covers only the Notification Platform's own
+    HTTP surface. It does not cover the domain events the platform
+    subscribes to internally (see notification.service.js) — those are
+    not HTTP endpoints and have no place in an OpenAPI spec.
+
+    Known, pre-existing gap this document does not attempt to fix:
+    src/docs/openapi.yaml has only ever documented Authentication
+    (Sprint 2.5); Products, Inventory, Cart, Orders, and Payments have
+    never been added to any OpenAPI document. Properly unifying the
+    full API surface into one coherent, correctly-tagged specification
+    is a larger undertaking than this sprint's own scope.
+servers:
+  - url: http://localhost:5000/api/v1
+    description: Local development
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        Short-lived access token. See src/docs/openapi.yaml for how to
+        obtain one via /auth/register, /auth/login, or /auth/refresh.
+
+  schemas:
+    SuccessEnvelope:
+      type: object
+      required: [success, data, meta]
+      properties:
+        success: { type: boolean, enum: [true] }
+        data: { type: object }
+        meta:
+          type: object
+          properties:
+            requestId: { type: string }
+            timestamp: { type: string, format: date-time }
+
+    ErrorEnvelope:
+      type: object
+      required: [success, error, meta]
+      properties:
+        success: { type: boolean, enum: [false] }
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            details:
+              type: array
+              items:
+                type: object
+                properties:
+                  field: { type: string }
+                  message: { type: string }
+        meta:
+          type: object
+          properties:
+            requestId: { type: string }
+            timestamp: { type: string, format: date-time }
+
+    NotificationDto:
+      type: object
+      properties:
+        id: { type: string }
+        userId: { type: [string, 'null'] }
+        recipient: { type: string }
+        channel: { type: string, enum: [email] }
+        providerName:
+          type: string
+          description: 'The specific implementation used, e.g. "nodemailer".'
+        templateKey:
+          type: string
+          enum:
+            [
+              welcome_email,
+              verify_email,
+              reset_password,
+              payment_success,
+              payment_failed,
+              order_confirmation,
+              order_cancelled,
+              low_stock_alert,
+            ]
+        status: { type: string, enum: [pending, sent, failed] }
+        error: { type: [string, 'null'] }
+        deliveryAttempt: { type: integer, minimum: 0 }
+        metadata: { type: object }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+paths:
+  /notifications:
+    get:
+      summary: Get the authenticated customer's own notification history
+      operationId: getMyNotifications
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100 }
+        - name: cursor
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: A cursor-paginated page of the customer's own notifications.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: '#/components/schemas/NotificationDto' }
+        '401':
+          description: Missing or invalid access token.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+
+  /admin/notifications:
+    get:
+      summary: Get all notifications across all users (admin only)
+      operationId: getAllNotifications
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100 }
+        - name: cursor
+          in: query
+          schema: { type: string }
+        - name: status
+          in: query
+          schema: { type: string, enum: [pending, sent, failed] }
+        - name: channel
+          in: query
+          schema: { type: string, enum: [email] }
+      responses:
+        '200':
+          description: A cursor-paginated page of notifications, optionally filtered by status and/or channel.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: '#/components/schemas/NotificationDto' }
+        '401':
+          description: Missing or invalid access token.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+        '403':
+          description: Authenticated, but not an admin.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+
+  /admin/notifications/{id}:
+    get:
+      summary: Get a single notification's full detail (admin only)
+      operationId: getNotificationById
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: The notification's full detail.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/NotificationDto' }
+        '401':
+          description: Missing or invalid access token.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+        '403':
+          description: Authenticated, but not an admin.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+        '404':
+          description: No notification exists with the given id.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
