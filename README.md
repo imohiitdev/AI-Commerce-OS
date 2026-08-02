@@ -39,6 +39,7 @@ This project is built incrementally, sprint by sprint, with each sprint's scope,
 - **Order Management** — order creation from cart, unique order number generation, frozen product/price/address snapshots at the moment of purchase, a validated order status workflow, customer order history, admin order management
 - **Payment Processing** — idempotent payment intent creation and confirmation, a provider-agnostic Mock Payment Gateway (Stripe-ready architecture), full success/failure reconciliation with Orders and Inventory (successful payment → order paid; failed payment → order cancelled + inventory restored), an append-only payment audit trail, and payment history
 - **Event-Driven Notification Platform** — an internal Event Bus (publish/subscribe with per-subscriber failure isolation) decoupling business modules from notification delivery entirely; a multi-channel-ready Notification Platform (Email live via NodeMailer, architected for SMS/WhatsApp/Push/Slack/Discord/Webhooks/Teams); 8 reusable templates; queue-ready synchronous delivery with automatic retry and full history; customer and admin HTTP views; all 9 in-scope business events (registration, email verification, password reset, order created/cancelled, payment succeeded/failed, low stock, inventory restored) genuinely wired end-to-end
+- **Production Readiness & Platform Hardening** — schema-validated environment configuration with production-only strictness; `AsyncLocalStorage`-based correlation ID propagation into every log call, including business logic; global and auth-specific rate limiting; a full Helmet/CORS/HTTP configuration security review; `/health/live`, `/health/ready`, and Prometheus-format `/metrics` endpoints; a Redis-ready cache abstraction; hardened graceful shutdown with idempotent, timeout-guarded cleanup; a reviewed and updated Docker setup; and project-specific deployment, performance, and security checklists
 
 See [`IMPLEMENTATION_LOG.md`](./IMPLEMENTATION_LOG.md) for the complete file-by-file build record of every module above.
 
@@ -88,6 +89,7 @@ Routes → Controller → Service → Repository → Model
 │   └── engineering/          # Retrospectives, completion checklists
 ├── src/
 │   ├── config/                # Env loading, DB connection, logger
+│   ├── cache/                   # Cache abstraction (contract + in-memory implementation)
 │   ├── constants/              # HTTP status codes, error codes
 │   ├── events/                  # Internal Event Bus (publish/subscribe)
 │   ├── middlewares/            # Cross-cutting request middleware
@@ -137,10 +139,11 @@ Each module under `src/modules/<name>/` consistently follows the same internal f
 | 7 | Orders Management | ✅ Complete |
 | 8 | Payment Processing | ✅ Complete |
 | 9 | Event-Driven Notification Platform | ✅ Complete |
-| 10 | Reviews & Ratings | ⬜ Planned |
-| 11 | AI Gateway | ⬜ Planned |
-| 12 | Automation Gateway (n8n / Zapier) | ⬜ Planned |
-| 13 | Deployment & Monitoring | ⬜ Planned |
+| 10 | Production Readiness & Platform Hardening | ✅ Complete |
+| 11 | Reviews & Ratings | ⬜ Planned |
+| 12 | AI Gateway | ⬜ Planned |
+| 13 | Automation Gateway (n8n / Zapier) | ⬜ Planned |
+| 14 | Remaining Deployment & Monitoring Work | ⬜ Planned |
 
 See [`ROADMAP.md`](./ROADMAP.md) for details on what's planned next, and [`CHANGELOG.md`](./CHANGELOG.md) for a version-by-version history.
 
@@ -206,6 +209,11 @@ Copy `.env.example` to `.env` and fill in real values. **Never commit the real `
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` / `SMTP_USER` / `SMTP_PASS` | Yes (for real email) | NodeMailer SMTP configuration for the Notification Platform |
 | `SMTP_FROM_ADDRESS` | No | Default "from" address for outgoing email |
 | `ADMIN_NOTIFICATION_EMAIL` | Yes (for low-stock alerts) | Recipient for low-stock admin alerts |
+| `RATE_LIMIT_WINDOW_MS` / `RATE_LIMIT_MAX` | No | Global rate limit window and request cap |
+| `AUTH_RATE_LIMIT_WINDOW_MS` / `AUTH_RATE_LIMIT_MAX` | No | Stricter rate limit specifically for `/api/v1/auth` |
+| `CACHE_DRIVER` | No | `memory` (implemented) or `redis` (reserved, not yet implemented — fails loudly if selected) |
+| `CACHE_DEFAULT_TTL_SECONDS` | No | Default cache entry lifetime |
+| `SHUTDOWN_TIMEOUT_MS` | No | Forced-exit timeout if graceful shutdown doesn't complete in time |
 
 ## API Documentation
 
@@ -218,6 +226,14 @@ All endpoints follow a consistent response envelope (`data` + `meta`, with curso
 ## Future Roadmap
 
 See [`ROADMAP.md`](./ROADMAP.md) for the full detail on Sprints 8–13 (Payments, Reviews & Ratings, Notifications, AI Gateway, Automation Gateway, Deployment & Monitoring).
+
+## Production Readiness
+
+See [`DEPLOYMENT_CHECKLIST.md`](./DEPLOYMENT_CHECKLIST.md),
+[`PERFORMANCE_CHECKLIST.md`](./PERFORMANCE_CHECKLIST.md), and
+[`SECURITY_CHECKLIST.md`](./SECURITY_CHECKLIST.md) (Sprint 10) — each
+written specifically for what this system actually has, not a generic
+template.
 
 ## Contributing
 

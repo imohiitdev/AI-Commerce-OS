@@ -7,6 +7,59 @@ and this project follows sprint-based versioning (each completed sprint bumps
 the minor version) rather than strict [Semantic Versioning](https://semver.org/)
 pre-1.0.
 
+## [0.10.0] — Production Readiness & Platform Hardening
+
+### Added
+- Real, schema-validated environment configuration (`zod`), replacing
+  presence-only checks — type/format/range checks, cross-field
+  validation, and production-only strictness (32-char minimum JWT
+  secrets, no-localhost CORS) that never disrupts dev/test ergonomics
+- `AsyncLocalStorage`-based correlation ID propagation — every log
+  call anywhere in the codebase, including deep in business logic, now
+  automatically carries the originating request's ID, with zero
+  changes needed to any existing call site
+- Global and auth-specific rate limiting, with a standard-envelope 429
+  response
+- Multi-origin CORS validation (`isOriginAllowed`), activating the
+  comma-separated origin support added to config this same sprint
+- `trust proxy` configuration — without it, IP-based rate limiting
+  would have been silently broken behind any real reverse proxy
+- `GET /health/live`, `GET /health/ready` (proper `503` when not
+  ready, not a misleading `200`), and `GET /metrics` (Prometheus
+  format, including a bounded-cardinality HTTP request duration
+  histogram doubling as request-timing metrics)
+- A cache abstraction (contract + in-memory implementation via
+  `lru-cache`), Redis-ready but deliberately not wired into any
+  completed module's read path this sprint
+- Graceful shutdown hardening: the shutdown flag readiness depends on
+  is now actually produced, the forced-exit timeout is configurable,
+  shutdown is idempotent, `EADDRINUSE`/bind failures are handled
+  explicitly, and unhandled rejections/uncaught exceptions both funnel
+  through the same bounded, timeout-guarded shutdown path
+- `DEPLOYMENT_CHECKLIST.md`, `PERFORMANCE_CHECKLIST.md`,
+  `SECURITY_CHECKLIST.md` — project-specific, not generic templates
+- Docker: base image updated (`node:18-alpine` → `node:22-alpine` —
+  Node 18 reached end-of-life in April 2025), a real `HEALTHCHECK`
+  using `/health/live`, and `.dockerignore` no longer bundles test
+  code or internal docs into the production image
+
+### Fixed
+- A rejected CORS origin was surfacing as a `500` with a leaked stack
+  trace and being logged as a server error, rather than a clean `403`
+  logged as routine traffic
+- The metrics middleware was initially ordered after the rate limiter,
+  making rate-limited (429) requests invisible in observability data
+- A Winston logger design flaw found during testing: `requestId`
+  injection was duplicated per-transport rather than applied once at
+  the logger level, meaning a future transport added without its own
+  copy would have silently lost correlation IDs
+
+### Noted, Not Applied (Pending Explicit Approval)
+- 39 read-only database queries across 8 completed modules identified
+  as candidates for Mongoose's `.lean()` — a real, quantified, low-risk
+  performance improvement, deliberately not applied without explicit
+  sign-off, since it touches every completed module's repository layer
+
 ## [0.9.0] — Event-Driven Notification Platform
 
 ### Added

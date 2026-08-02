@@ -17,6 +17,18 @@ payment cancels the order and restores every deducted item's inventory,
 verified for both single-item and multi-item orders. See
 [`IMPLEMENTATION_LOG.md`](./IMPLEMENTATION_LOG.md) for the full detail.
 
+## Known, Pending Decision — Flagged in Sprint 10, Awaiting Approval
+
+Sprint 10's database query review identified 39 read-only queries across 8
+completed modules (Products, Auth, Inventory, Payments, Orders, Cart, Users,
+Notifications) that could use Mongoose's `.lean()` for lower memory/CPU
+overhead — a real, low-risk, quantified improvement. It has deliberately
+**not** been applied: doing so means editing every completed module's
+repository layer for a performance reason, not a critical defect, which
+needs the same kind of explicit approval Sprint 9's event-publishing wiring
+required. See `PERFORMANCE_CHECKLIST.md` and `IMPLEMENTATION_LOG.md`'s
+Sprint 10 Feature 4 entry for the full detail.
+
 ## Planned Sprints
 
 ### Sprint 8 — Payment Processing ✅ Complete
@@ -34,19 +46,39 @@ verified for both single-item and multi-item orders. See
 - All 9 in-scope domain events wired into Auth, Orders, Payments, and
   Inventory
 
-### Sprint 10 — Reviews & Ratings
+### Sprint 10 — Production Readiness & Platform Hardening ✅ Complete
+- Real, schema-validated environment configuration; correlation ID
+  propagation; rate limiting and a full security-header/CORS review;
+  health, readiness, liveness, and metrics endpoints; a cache
+  abstraction; graceful shutdown hardening; Docker review; deployment,
+  performance, and security checklists
+- Substantially delivers what was originally envisioned for "Sprint 13
+  — Deployment & Monitoring" — see that entry below, refined to cover
+  only what this sprint didn't
+
+### Sprint 11 — Reviews & Ratings
 - Product reviews tied to verified purchases (via Orders)
 - Rating aggregation on products
 
-### Sprint 11 — AI Gateway
+### Sprint 12 — AI Gateway
 - Claude API integration for AI-assisted commerce features
 
-### Sprint 12 — Automation Gateway (n8n / Zapier)
+### Sprint 13 — Automation Gateway (n8n / Zapier)
 - Webhook-based workflow automation hooks
 
-### Sprint 13 — Deployment & Monitoring
-- Production deployment pipeline
-- Application monitoring, alerting, and observability
+### Sprint 14 — Remaining Deployment & Monitoring Work
+- Originally planned as a broader "Deployment & Monitoring" sprint;
+  Sprint 10 already delivered health/readiness/liveness/metrics
+  endpoints, rate limiting, graceful shutdown, and Docker/checklist
+  review. What remains, not yet covered by anything built so far:
+  - A real CI/CD pipeline (this project has none yet — every sprint so
+    far has been verified locally, not via automated pipeline)
+  - A real Redis-backed implementation of the rate limiter's and
+    cache's provider contracts, closing the known in-memory,
+    per-instance limitation both were explicitly built to flag
+  - Log aggregation/shipping to an external system (currently local
+    file + console only, via Winston)
+  - Genuine multi-instance deployment support and validation
 
 ## Design Principles Going Forward
 
