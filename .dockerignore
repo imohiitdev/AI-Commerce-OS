@@ -7,3 +7,15 @@ src/uploads
 *.md
 .eslintrc.json
 .prettierrc
+
+# Sprint 10 addition: a real gap — test code and internal engineering
+# docs were previously being copied into the production image via
+# `COPY . .`, unnecessarily bloating it with code and documentation
+# that has no business running in a production container.
+tests
+docs
+coverage
+.nyc_output
+*.log
+npm-debug.log*
+.github
