@@ -13,9 +13,9 @@ export function errorHandlerMiddleware(err, req, res, next) {
   const message = isKnownError ? err.message : 'An unexpected error occurred.';
 
   if (isKnownError) {
-    logger.warn(message, { requestId: req.requestId, errorCode, statusCode });
+    logger.warn(message, { errorCode, statusCode });
   } else {
-    logger.error(err.message, { requestId: req.requestId, stack: err.stack });
+    logger.error(err.message, { stack: err.stack });
   }
 
   const responseBody = {
