@@ -30,6 +30,9 @@ import paymentRoutes from './modules/payments/payment.routes.js';
 import aiRoutes from './modules/ai/ai.routes.js';
 import reviewRoutes, { adminRouter as reviewsAdminRoutes } from './modules/reviews/review.routes.js';
 import analyticsRoutes from './modules/analytics/analytics.routes.js';
+import automationRoutes from './modules/automation/automation.routes.js';
+import { wireAutomation } from './modules/automation/automation.service.js';
+import eventBus from './events/eventBus.service.js';
 import notificationRoutes, {
   adminRouter as notificationsAdminRoutes,
 } from './modules/notifications/notification.routes.js';
@@ -102,6 +105,8 @@ app.use('/api/v1/reviews', reviewRoutes);
 app.use('/api/v1/admin', reviewsAdminRoutes);
 app.use('/api/v1/admin/notifications', notificationsAdminRoutes);
 app.use('/api/v1/admin/analytics', analyticsRoutes);
+app.use('/api/v1/automation', automationRoutes);
+wireAutomation(eventBus);
 
 // --- 404 + Centralized Error Handler (must be registered last) ---
 app.use(notFoundMiddleware);

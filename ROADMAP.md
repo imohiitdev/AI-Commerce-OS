@@ -97,3 +97,5 @@ established:
 - SEO, tags, category, translation, moderation, chat; prompt registry, usage tracking, retry/timeout
 
 ### Sprint 14–15 — Revenue Dashboard + Analytics ✅ Complete (0.15.0)
+
+### Sprint 18 — Automation Layer ✅ Complete (0.18.0)

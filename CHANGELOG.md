@@ -232,3 +232,7 @@ pre-1.0.
 ## 0.15.0 — Sprints 14–15 Revenue Dashboard + Analytics
 - Admin endpoints: `/api/v1/admin/analytics/dashboard|revenue|sales-by-day|top-products|customers`
 - Revenue counts succeeded payments only; cancelled/pending never inflate numbers
+
+## 0.18.0 — Sprint 18 Automation Layer
+- n8n/Zapier webhook subscriptions for domain events, HMAC-SHA256 signed, retry + delivery log, SSRF guard
+- Inbound automation events via `POST /api/v1/automation/inbound` (shared secret `N8N_WEBHOOK_SECRET`)
