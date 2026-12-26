@@ -228,3 +228,7 @@ pre-1.0.
 ## 0.13.0 — Sprint 12 complete
 - AI features: SEO content, product tags, category suggestion (existing categories only), translation, content moderation (local rules + AI), AI chat
 - Sprint 11 foundation completed: versioned prompt registry, token-usage tracking (`GET /api/v1/ai/usage`), retry with backoff + per-call timeout (`AI_TIMEOUT_MS`, `AI_MAX_RETRIES`)
+
+## 0.15.0 — Sprints 14–15 Revenue Dashboard + Analytics
+- Admin endpoints: `/api/v1/admin/analytics/dashboard|revenue|sales-by-day|top-products|customers`
+- Revenue counts succeeded payments only; cancelled/pending never inflate numbers

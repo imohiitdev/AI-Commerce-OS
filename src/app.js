@@ -29,6 +29,7 @@ import orderRoutes, { adminRouter as ordersAdminRoutes } from './modules/orders/
 import paymentRoutes from './modules/payments/payment.routes.js';
 import aiRoutes from './modules/ai/ai.routes.js';
 import reviewRoutes, { adminRouter as reviewsAdminRoutes } from './modules/reviews/review.routes.js';
+import analyticsRoutes from './modules/analytics/analytics.routes.js';
 import notificationRoutes, {
   adminRouter as notificationsAdminRoutes,
 } from './modules/notifications/notification.routes.js';
@@ -100,6 +101,7 @@ app.use('/api/v1/ai', aiRoutes);
 app.use('/api/v1/reviews', reviewRoutes);
 app.use('/api/v1/admin', reviewsAdminRoutes);
 app.use('/api/v1/admin/notifications', notificationsAdminRoutes);
+app.use('/api/v1/admin/analytics', analyticsRoutes);
 
 // --- 404 + Centralized Error Handler (must be registered last) ---
 app.use(notFoundMiddleware);

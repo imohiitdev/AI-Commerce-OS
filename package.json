@@ -1,6 +1,6 @@
 {
   "name": "ai-commerce-os-backend",
-  "version": "0.13.0",
+  "version": "0.15.0",
   "description": "AI Commerce OS \u2014 backend API (Node.js/Express/MongoDB), per the SRS/SAD/DDD/RAS/BEB.",
   "type": "module",
   "main": "server.js",

@@ -95,3 +95,5 @@ established:
 
 ### Sprint 12 — AI Commerce Features ✅ Complete (0.13.0)
 - SEO, tags, category, translation, moderation, chat; prompt registry, usage tracking, retry/timeout
+
+### Sprint 14–15 — Revenue Dashboard + Analytics ✅ Complete (0.15.0)
