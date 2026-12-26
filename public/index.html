@@ -12,7 +12,7 @@ main{max-width:1100px;margin:0 auto;padding:24px}.grid{display:grid;grid-templat
 .price{font-size:20px;font-weight:800;color:var(--accent)}button.cta{background:linear-gradient(90deg,var(--accent),var(--accent2));border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
 input{width:100%;padding:11px;border-radius:10px;border:1px solid #33407a;background:#0e1530;color:var(--text);margin:6px 0 12px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.stat b{font-size:28px;display:block;color:var(--accent)}
-.hidden{display:none}.chatbox{max-height:260px;overflow:auto}.chatbox p{margin:8px 0}
+.hidden{display:none}.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px}.mrp{text-decoration:line-through;color:var(--muted);font-size:14px}.off{color:#4ade80;font-weight:700;font-size:14px}.chatbox{max-height:260px;overflow:auto}.chatbox p{margin:8px 0}
 </style></head><body>
 <header><h1>AI Commerce <span>OS</span></h1><nav>
 <button id="tab-store" class="active">Store</button><button id="tab-admin">Admin</button><button id="tab-ai">AI Chat</button>
@@ -46,16 +46,16 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function show(view){['store','admin','ai'].forEach(v=>{$('view-'+v).classList.toggle('hidden',v!==view);$('tab-'+v).classList.toggle('active',v===view)})}
 ['store','admin','ai'].forEach(v=>$('tab-'+v).onclick=()=>show(v));
 async function loadProducts(){
-  try{const r=await fetch('/api/v1/products');const j=await r.json();
-    const items=j.data?.items||j.data?.products||j.data||[];
-    $('store-status').textContent=items.length?items.length+' products':'No products yet — add some via the admin API.';
-    $('products').innerHTML=items.map((p,i)=>`<article class="card"><h3>${esc(p.name)}</h3>
-      <p class="muted">${esc(p.shortDescription||p.description||'')}</p>
-      <p class="muted">${p.ratingAverage?('★ '+p.ratingAverage+' ('+(p.ratingCount||0)+')'):''}</p>
-      <p class="price">${money(p.basePrice,p.currency)}</p>
-      <button class="cta" data-add="${i}">Add to cart</button></article>`).join('');
-    document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{cart.push(items[+b.dataset.add]);renderCart()});
-  }catch(e){$('store-status').textContent='Could not load products. Is the API running?'}
+  let items=[];
+  try{const r=await fetch('/api/v1/products?limit=60');const j=await r.json();items=j.data?.items||j.data?.products||j.data||[];}catch(e){}
+  if(!items.length){try{const r=await fetch('/demo-catalog.json');const j=await r.json();items=j.data.items;}catch(e){}}
+  $('store-status').textContent=items.length?items.length+' products':'No products yet.';
+  $('products').innerHTML=items.map((p,i)=>`<article class="card">${p.images?.[0]?`<img src="${esc(p.images[0].url)}" alt="${esc(p.name)}" loading="lazy">`:''}<h3>${esc(p.name)}</h3>
+    <p class="muted">${esc(p.category||'')} ${p.brand?('· '+esc(p.brand)):''}</p>
+    <p class="muted">${p.ratingAverage?('★ '+p.ratingAverage+' ('+(p.ratingCount||0).toLocaleString('en-IN')+' ratings)'):''}</p>
+    <p class="price">${money(p.basePrice,p.currency)} ${p.mrp?`<span class="mrp">${money(p.mrp,p.currency)}</span> <span class="off">${Math.round((1-p.basePrice/p.mrp)*100)}% off</span>`:''}</p>
+    <button class="cta" data-add="${i}">Add to cart</button></article>`).join('');
+  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{cart.push(items[+b.dataset.add]);renderCart()});
 }
 function renderCart(){$('cart-count').textContent=cart.length;
   $('cart').innerHTML=cart.length?cart.map(p=>`<p>${esc(p.name)} — ${money(p.basePrice,p.currency)}</p>`).join('')+
