@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Commerce OS — Store</title>
+<style>
+:root{--bg:#0b1020;--card:#141b33;--text:#eef2ff;--muted:#9aa7c7;--accent:#5eead4;--accent2:#818cf8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid #26305a;position:sticky;top:0;background:rgba(11,16,32,.92);backdrop-filter:blur(8px)}
+h1{font-size:20px;margin:0}h1 span{color:var(--accent)}nav button{background:none;border:1px solid #33407a;color:var(--text);padding:8px 14px;border-radius:999px;cursor:pointer;margin-left:8px}
+nav button.active{background:var(--accent);color:#04211b;border-color:var(--accent);font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:24px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid #26305a;border-radius:16px;padding:18px}.card h3{margin:0 0 8px}.muted{color:var(--muted);font-size:14px}
+.price{font-size:20px;font-weight:800;color:var(--accent)}button.cta{background:linear-gradient(90deg,var(--accent),var(--accent2));border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+input{width:100%;padding:11px;border-radius:10px;border:1px solid #33407a;background:#0e1530;color:var(--text);margin:6px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.stat b{font-size:28px;display:block;color:var(--accent)}
+.hidden{display:none}.chatbox{max-height:260px;overflow:auto}.chatbox p{margin:8px 0}
+</style></head><body>
+<header><h1>AI Commerce <span>OS</span></h1><nav>
+<button id="tab-store" class="active">Store</button><button id="tab-admin">Admin</button><button id="tab-ai">AI Chat</button>
+</nav></header>
+<main>
+<section id="view-store">
+  <h2>Products</h2><p class="muted" id="store-status">Loading products…</p>
+  <div class="grid" id="products"></div>
+  <h2>Cart (<span id="cart-count">0</span>)</h2><div id="cart" class="card muted">Cart is empty.</div>
+</section>
+<section id="view-admin" class="hidden">
+  <h2>Revenue Dashboard</h2>
+  <p class="muted">Paste an admin access token (from POST /api/v1/auth/login). Stored only in this tab.</p>
+  <input id="token" type="password" placeholder="Admin JWT access token">
+  <button class="cta" id="load-dashboard">Load dashboard</button>
+  <p class="muted" id="admin-status"></p><div class="stats" id="stats"></div>
+  <h3>Top products</h3><div id="top-products" class="card muted">—</div>
+</section>
+<section id="view-ai" class="hidden">
+  <h2>AI Shopping Assistant</h2>
+  <p class="muted">Uses POST /api/v1/ai/chat (login token required, same box as Admin).</p>
+  <div class="card chatbox" id="chat-log"><p class="muted">Ask about products…</p></div>
+  <input id="chat-input" placeholder="e.g. Running shoes dikhao">
+  <button class="cta" id="chat-send">Send</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id); const cart=[];
+const money=(minor,cur='INR')=>new Intl.NumberFormat('en-IN',{style:'currency',currency:cur}).format((minor||0)/100);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(view){['store','admin','ai'].forEach(v=>{$('view-'+v).classList.toggle('hidden',v!==view);$('tab-'+v).classList.toggle('active',v===view)})}
+['store','admin','ai'].forEach(v=>$('tab-'+v).onclick=()=>show(v));
+async function loadProducts(){
+  try{const r=await fetch('/api/v1/products');const j=await r.json();
+    const items=j.data?.items||j.data?.products||j.data||[];
+    $('store-status').textContent=items.length?items.length+' products':'No products yet — add some via the admin API.';
+    $('products').innerHTML=items.map((p,i)=>`<article class="card"><h3>${esc(p.name)}</h3>
+      <p class="muted">${esc(p.shortDescription||p.description||'')}</p>
+      <p class="muted">${p.ratingAverage?('★ '+p.ratingAverage+' ('+(p.ratingCount||0)+')'):''}</p>
+      <p class="price">${money(p.basePrice,p.currency)}</p>
+      <button class="cta" data-add="${i}">Add to cart</button></article>`).join('');
+    document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{cart.push(items[+b.dataset.add]);renderCart()});
+  }catch(e){$('store-status').textContent='Could not load products. Is the API running?'}
+}
+function renderCart(){$('cart-count').textContent=cart.length;
+  $('cart').innerHTML=cart.length?cart.map(p=>`<p>${esc(p.name)} — ${money(p.basePrice,p.currency)}</p>`).join('')+
+   `<p class="price">Total ${money(cart.reduce((a,p)=>a+(p.basePrice||0),0),cart[0]?.currency)}</p>`:'Cart is empty.'}
+$('load-dashboard').onclick=async()=>{
+  const token=$('token').value.trim(); if(!token){$('admin-status').textContent='Token required.';return}
+  const r=await fetch('/api/v1/admin/analytics/dashboard',{headers:{authorization:'Bearer '+token}});
+  const j=await r.json(); if(!r.ok){$('admin-status').textContent=j.message||'Failed — admin token?';return}
+  const s=j.data.summary; $('admin-status').textContent='Live from Analytics Engine.';
+  $('stats').innerHTML=[['Gross revenue',money(s.grossRevenue,s.currency)],['Orders',s.ordersTotal],
+    ['Avg order value',money(s.averageOrderValue,s.currency)],['Payment success',s.paymentSuccessRate+'%'],
+    ['Customers',s.uniqueCustomers],['Cancellation',s.cancellationRate+'%']]
+    .map(([k,v])=>`<div class="card stat"><span class="muted">${k}</span><b>${esc(v)}</b></div>`).join('');
+  $('top-products').innerHTML=j.data.topProducts.length?j.data.topProducts.map(p=>`<p>${esc(p.name)} — ${p.unitsSold} sold · ${money(p.revenue,s.currency)}</p>`).join(''):'No sales yet.';
+};
+$('chat-send').onclick=async()=>{
+  const message=$('chat-input').value.trim(); if(!message)return;
+  $('chat-log').innerHTML+=`<p><b>You:</b> ${esc(message)}</p>`; $('chat-input').value='';
+  const r=await fetch('/api/v1/ai/chat',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+$('token').value.trim()},body:JSON.stringify({message})});
+  const j=await r.json();
+  $('chat-log').innerHTML+=`<p><b>AI:</b> ${esc(j.data?.text||j.message||'No reply')}</p>`;
+};
+loadProducts();
+</script></body></html>

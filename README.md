@@ -1,4 +1,6 @@
-# AI Commerce OS — Backend
+# AI Commerce OS
+
+> **Sprints 1–19 complete (v1.0.0)** — Auth · Catalog · Inventory · Cart · Orders · Payments · Notifications · Reviews · AI Gateway (Claude/OpenAI/Gemini/Ollama/mock) · Revenue Dashboard · Analytics · n8n/Zapier Automation · CI/CD · Storefront + Admin Frontend. 184 tests. — Backend
 
 A production-grade e-commerce backend built sprint-by-sprint as a portfolio engineering project: Node.js, Express, MongoDB/Mongoose, and JWT authentication, architected around a strict layered pattern (routes → controller → service → repository → model) with hard module boundaries enforced by tooling, not just convention.
 

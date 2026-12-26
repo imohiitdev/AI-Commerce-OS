@@ -241,3 +241,7 @@ pre-1.0.
 - GitHub Actions CI: tests on Node 20/22 + Docker build on every push/PR
 - `render.yaml` free-tier deployment blueprint (Docker, health check)
 - Note: `.github/workflows/ci.yml` is ready in-repo locally; the GitHub App needs `workflows` permission to push it — add via GitHub web UI or grant permission.
+
+## 1.0.0 — Sprint 19 Frontend 🎉 All sprints complete
+- Customer storefront + admin revenue dashboard + AI chat at `/` (static, same origin, no build step)
+- 184 tests passing
