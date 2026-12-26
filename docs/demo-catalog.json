@@ -1,0 +1,2346 @@
+{
+  "data": {
+    "items": [
+      {
+        "_id": "demo-1",
+        "name": "NovaPods Pro Wireless Earbuds with ANC",
+        "slug": "novapods-pro-wireless-earbuds-with-anc",
+        "description": "NovaPods Pro Wireless Earbuds with ANC \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "electronics",
+        "brandId": "novasound",
+        "basePrice": 299900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/novapods-pro-wireless-earbuds-with-anc.svg",
+            "altText": "NovaPods Pro Wireless Earbuds with ANC",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-NOVAPODS-PRO-WIRELESS-EA",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "electronics",
+          "novasound",
+          "novapods",
+          "pro",
+          "wireless"
+        ],
+        "ratingAverage": 4.1,
+        "ratingCount": 1298,
+        "category": "Electronics",
+        "brand": "NovaSound",
+        "mrp": 599900,
+        "stock": 25,
+        "emoji": "\ud83c\udfa7"
+      },
+      {
+        "_id": "demo-2",
+        "name": "AeroBook 14 Laptop Intel i5 16GB 512GB SSD",
+        "slug": "aerobook-14-laptop-intel-i5-16gb-512gb-ssd",
+        "description": "AeroBook 14 Laptop Intel i5 16GB 512GB SSD \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "electronics",
+        "brandId": "aero",
+        "basePrice": 5499000,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/aerobook-14-laptop-intel-i5-16gb-512gb-ssd.svg",
+            "altText": "AeroBook 14 Laptop Intel i5 16GB 512GB SSD",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-AEROBOOK-14-LAPTOP-INTEL",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "electronics",
+          "aero",
+          "aerobook",
+          "14",
+          "laptop"
+        ],
+        "ratingAverage": 4.8,
+        "ratingCount": 1559,
+        "category": "Electronics",
+        "brand": "Aero",
+        "mrp": 7299000,
+        "stock": 38,
+        "emoji": "\ud83c\udfa7"
+      },
+      {
+        "_id": "demo-3",
+        "name": "PulseFit Smartwatch AMOLED Bluetooth Calling",
+        "slug": "pulsefit-smartwatch-amoled-bluetooth-calling",
+        "description": "PulseFit Smartwatch AMOLED Bluetooth Calling \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "electronics",
+        "brandId": "pulsefit",
+        "basePrice": 249900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/pulsefit-smartwatch-amoled-bluetooth-calling.svg",
+            "altText": "PulseFit Smartwatch AMOLED Bluetooth Calling",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-PULSEFIT-SMARTWATCH-AMOL",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "electronics",
+          "pulsefit",
+          "pulsefit",
+          "smartwatch",
+          "amoled"
+        ],
+        "ratingAverage": 4.5,
+        "ratingCount": 1758,
+        "category": "Electronics",
+        "brand": "PulseFit",
+        "mrp": 499900,
+        "stock": 51,
+        "emoji": "\ud83c\udfa7"
+      },
+      {
+        "_id": "demo-4",
+        "name": "EchoBeam Bluetooth Speaker 20W Deep Bass",
+        "slug": "echobeam-bluetooth-speaker-20w-deep-bass",
+        "description": "EchoBeam Bluetooth Speaker 20W Deep Bass \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "electronics",
+        "brandId": "echobeam",
+        "basePrice": 179900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/echobeam-bluetooth-speaker-20w-deep-bass.svg",
+            "altText": "EchoBeam Bluetooth Speaker 20W Deep Bass",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-ECHOBEAM-BLUETOOTH-SPEAK",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "electronics",
+          "echobeam",
+          "echobeam",
+          "bluetooth",
+          "speaker"
+        ],
+        "ratingAverage": 4.2,
+        "ratingCount": 1771,
+        "category": "Electronics",
+        "brand": "EchoBeam",
+        "mrp": 349900,
+        "stock": 64,
+        "emoji": "\ud83c\udfa7"
+      },
+      {
+        "_id": "demo-5",
+        "name": "VoltCore 20000mAh 65W Fast Power Bank",
+        "slug": "voltcore-20000mah-65w-fast-power-bank",
+        "description": "VoltCore 20000mAh 65W Fast Power Bank \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "electronics",
+        "brandId": "voltcore",
+        "basePrice": 149900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/voltcore-20000mah-65w-fast-power-bank.svg",
+            "altText": "VoltCore 20000mAh 65W Fast Power Bank",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-VOLTCORE-20000MAH-65W-FA",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "electronics",
+          "voltcore",
+          "voltcore",
+          "20000mah",
+          "65w"
+        ],
+        "ratingAverage": 4.9,
+        "ratingCount": 1815,
+        "category": "Electronics",
+        "brand": "VoltCore",
+        "mrp": 299900,
+        "stock": 77,
+        "emoji": "\ud83c\udfa7"
+      },
+      {
+        "_id": "demo-6",
+        "name": "PixelView 43 inch 4K Smart TV",
+        "slug": "pixelview-43-inch-4k-smart-tv",
+        "description": "PixelView 43 inch 4K Smart TV \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "electronics",
+        "brandId": "pixelview",
+        "basePrice": 2799900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/pixelview-43-inch-4k-smart-tv.svg",
+            "altText": "PixelView 43 inch 4K Smart TV",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-PIXELVIEW-43-INCH-4K-SMA",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "electronics",
+          "pixelview",
+          "pixelview",
+          "43",
+          "inch"
+        ],
+        "ratingAverage": 4.6,
+        "ratingCount": 1704,
+        "category": "Electronics",
+        "brand": "PixelView",
+        "mrp": 4499900,
+        "stock": 90,
+        "emoji": "\ud83c\udfa7"
+      },
+      {
+        "_id": "demo-7",
+        "name": "MechType RGB Mechanical Keyboard",
+        "slug": "mechtype-rgb-mechanical-keyboard",
+        "description": "MechType RGB Mechanical Keyboard \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "electronics",
+        "brandId": "mechtype",
+        "basePrice": 219900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/mechtype-rgb-mechanical-keyboard.svg",
+            "altText": "MechType RGB Mechanical Keyboard",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-MECHTYPE-RGB-MECHANICAL-",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "electronics",
+          "mechtype",
+          "mechtype",
+          "rgb",
+          "mechanical"
+        ],
+        "ratingAverage": 4.3,
+        "ratingCount": 1934,
+        "category": "Electronics",
+        "brand": "MechType",
+        "mrp": 399900,
+        "stock": 103,
+        "emoji": "\ud83c\udfa7"
+      },
+      {
+        "_id": "demo-8",
+        "name": "GlidePro Wireless Mouse Silent Click",
+        "slug": "glidepro-wireless-mouse-silent-click",
+        "description": "GlidePro Wireless Mouse Silent Click \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "electronics",
+        "brandId": "glidepro",
+        "basePrice": 79900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/glidepro-wireless-mouse-silent-click.svg",
+            "altText": "GlidePro Wireless Mouse Silent Click",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-GLIDEPRO-WIRELESS-MOUSE-",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "electronics",
+          "glidepro",
+          "glidepro",
+          "wireless",
+          "mouse"
+        ],
+        "ratingAverage": 4,
+        "ratingCount": 2195,
+        "category": "Electronics",
+        "brand": "GlidePro",
+        "mrp": 159900,
+        "stock": 116,
+        "emoji": "\ud83c\udfa7"
+      },
+      {
+        "_id": "demo-9",
+        "name": "SoundMax Over-Ear Headphones 60H Battery",
+        "slug": "soundmax-over-ear-headphones-60h-battery",
+        "description": "SoundMax Over-Ear Headphones 60H Battery \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "electronics",
+        "brandId": "soundmax",
+        "basePrice": 199900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/soundmax-over-ear-headphones-60h-battery.svg",
+            "altText": "SoundMax Over-Ear Headphones 60H Battery",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-SOUNDMAX-OVER-EAR-HEADPH",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "electronics",
+          "soundmax",
+          "soundmax",
+          "over-ear",
+          "headphones"
+        ],
+        "ratingAverage": 4.7,
+        "ratingCount": 2456,
+        "category": "Electronics",
+        "brand": "SoundMax",
+        "mrp": 399900,
+        "stock": 129,
+        "emoji": "\ud83c\udfa7"
+      },
+      {
+        "_id": "demo-10",
+        "name": "CamGo 4K Action Camera Waterproof",
+        "slug": "camgo-4k-action-camera-waterproof",
+        "description": "CamGo 4K Action Camera Waterproof \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "electronics",
+        "brandId": "camgo",
+        "basePrice": 499900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/camgo-4k-action-camera-waterproof.svg",
+            "altText": "CamGo 4K Action Camera Waterproof",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-CAMGO-4K-ACTION-CAMERA-W",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "electronics",
+          "camgo",
+          "camgo",
+          "4k",
+          "action"
+        ],
+        "ratingAverage": 4.4,
+        "ratingCount": 2376,
+        "category": "Electronics",
+        "brand": "CamGo",
+        "mrp": 899900,
+        "stock": 142,
+        "emoji": "\ud83c\udfa7"
+      },
+      {
+        "_id": "demo-11",
+        "name": "UrbanFlex Men's Running Shoes",
+        "slug": "urbanflex-men-s-running-shoes",
+        "description": "UrbanFlex Men's Running Shoes \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "fashion",
+        "brandId": "urbanflex",
+        "basePrice": 149900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/urbanflex-men-s-running-shoes.svg",
+            "altText": "UrbanFlex Men's Running Shoes",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-URBANFLEX-MEN-S-RUNNING-",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "fashion",
+          "urbanflex",
+          "urbanflex",
+          "men's",
+          "running"
+        ],
+        "ratingAverage": 4.7,
+        "ratingCount": 1019,
+        "category": "Fashion",
+        "brand": "UrbanFlex",
+        "mrp": 299900,
+        "stock": 25,
+        "emoji": "\ud83d\udc5f"
+      },
+      {
+        "_id": "demo-12",
+        "name": "Classic Cotton Casual Shirt Slim Fit",
+        "slug": "classic-cotton-casual-shirt-slim-fit",
+        "description": "Classic Cotton Casual Shirt Slim Fit \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "fashion",
+        "brandId": "threadco",
+        "basePrice": 89900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/classic-cotton-casual-shirt-slim-fit.svg",
+            "altText": "Classic Cotton Casual Shirt Slim Fit",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-CLASSIC-COTTON-CASUAL-SH",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "fashion",
+          "threadco",
+          "classic",
+          "cotton",
+          "casual"
+        ],
+        "ratingAverage": 4.4,
+        "ratingCount": 1373,
+        "category": "Fashion",
+        "brand": "ThreadCo",
+        "mrp": 179900,
+        "stock": 38,
+        "emoji": "\ud83d\udc5f"
+      },
+      {
+        "_id": "demo-13",
+        "name": "DenimCore Stretchable Jeans",
+        "slug": "denimcore-stretchable-jeans",
+        "description": "DenimCore Stretchable Jeans \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "fashion",
+        "brandId": "denimcore",
+        "basePrice": 129900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/denimcore-stretchable-jeans.svg",
+            "altText": "DenimCore Stretchable Jeans",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-DENIMCORE-STRETCHABLE-JE",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "fashion",
+          "denimcore",
+          "denimcore",
+          "stretchable",
+          "jeans"
+        ],
+        "ratingAverage": 4.1,
+        "ratingCount": 1231,
+        "category": "Fashion",
+        "brand": "DenimCore",
+        "mrp": 259900,
+        "stock": 51,
+        "emoji": "\ud83d\udc5f"
+      },
+      {
+        "_id": "demo-14",
+        "name": "Aria Women's Floral Summer Dress",
+        "slug": "aria-women-s-floral-summer-dress",
+        "description": "Aria Women's Floral Summer Dress \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "fashion",
+        "brandId": "aria",
+        "basePrice": 119900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/aria-women-s-floral-summer-dress.svg",
+            "altText": "Aria Women's Floral Summer Dress",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-ARIA-WOMEN-S-FLORAL-SUMM",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "fashion",
+          "aria",
+          "aria",
+          "women's",
+          "floral"
+        ],
+        "ratingAverage": 4.8,
+        "ratingCount": 1523,
+        "category": "Fashion",
+        "brand": "Aria",
+        "mrp": 239900,
+        "stock": 64,
+        "emoji": "\ud83d\udc5f"
+      },
+      {
+        "_id": "demo-15",
+        "name": "LeatherCraft Bifold Wallet RFID Safe",
+        "slug": "leathercraft-bifold-wallet-rfid-safe",
+        "description": "LeatherCraft Bifold Wallet RFID Safe \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "fashion",
+        "brandId": "leathercraft",
+        "basePrice": 69900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/leathercraft-bifold-wallet-rfid-safe.svg",
+            "altText": "LeatherCraft Bifold Wallet RFID Safe",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-LEATHERCRAFT-BIFOLD-WALL",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "fashion",
+          "leathercraft",
+          "leathercraft",
+          "bifold",
+          "wallet"
+        ],
+        "ratingAverage": 4.5,
+        "ratingCount": 1784,
+        "category": "Fashion",
+        "brand": "LeatherCraft",
+        "mrp": 149900,
+        "stock": 77,
+        "emoji": "\ud83d\udc5f"
+      },
+      {
+        "_id": "demo-16",
+        "name": "SunRay UV400 Aviator Sunglasses",
+        "slug": "sunray-uv400-aviator-sunglasses",
+        "description": "SunRay UV400 Aviator Sunglasses \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "fashion",
+        "brandId": "sunray",
+        "basePrice": 59900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/sunray-uv400-aviator-sunglasses.svg",
+            "altText": "SunRay UV400 Aviator Sunglasses",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-SUNRAY-UV400-AVIATOR-SUN",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "fashion",
+          "sunray",
+          "sunray",
+          "uv400",
+          "aviator"
+        ],
+        "ratingAverage": 4.2,
+        "ratingCount": 1766,
+        "category": "Fashion",
+        "brand": "SunRay",
+        "mrp": 129900,
+        "stock": 90,
+        "emoji": "\ud83d\udc5f"
+      },
+      {
+        "_id": "demo-17",
+        "name": "TrailStep Trekking Shoes Waterproof",
+        "slug": "trailstep-trekking-shoes-waterproof",
+        "description": "TrailStep Trekking Shoes Waterproof \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "fashion",
+        "brandId": "trailstep",
+        "basePrice": 199900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/trailstep-trekking-shoes-waterproof.svg",
+            "altText": "TrailStep Trekking Shoes Waterproof",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-TRAILSTEP-TREKKING-SHOES",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "fashion",
+          "trailstep",
+          "trailstep",
+          "trekking",
+          "shoes"
+        ],
+        "ratingAverage": 4.9,
+        "ratingCount": 2027,
+        "category": "Fashion",
+        "brand": "TrailStep",
+        "mrp": 399900,
+        "stock": 103,
+        "emoji": "\ud83d\udc5f"
+      },
+      {
+        "_id": "demo-18",
+        "name": "SoftKnit Hoodie Winter Fleece",
+        "slug": "softknit-hoodie-winter-fleece",
+        "description": "SoftKnit Hoodie Winter Fleece \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "fashion",
+        "brandId": "softknit",
+        "basePrice": 109900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/softknit-hoodie-winter-fleece.svg",
+            "altText": "SoftKnit Hoodie Winter Fleece",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-SOFTKNIT-HOODIE-WINTER-F",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "fashion",
+          "softknit",
+          "softknit",
+          "hoodie",
+          "winter"
+        ],
+        "ratingAverage": 4.6,
+        "ratingCount": 1978,
+        "category": "Fashion",
+        "brand": "SoftKnit",
+        "mrp": 219900,
+        "stock": 116,
+        "emoji": "\ud83d\udc5f"
+      },
+      {
+        "_id": "demo-19",
+        "name": "ChronoSteel Analog Watch",
+        "slug": "chronosteel-analog-watch",
+        "description": "ChronoSteel Analog Watch \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "fashion",
+        "brandId": "chrono",
+        "basePrice": 249900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/chronosteel-analog-watch.svg",
+            "altText": "ChronoSteel Analog Watch",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-CHRONOSTEEL-ANALOG-WATCH",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "fashion",
+          "chrono",
+          "chronosteel",
+          "analog",
+          "watch"
+        ],
+        "ratingAverage": 4.3,
+        "ratingCount": 1960,
+        "category": "Fashion",
+        "brand": "Chrono",
+        "mrp": 499900,
+        "stock": 129,
+        "emoji": "\ud83d\udc5f"
+      },
+      {
+        "_id": "demo-20",
+        "name": "Canvas Everyday Backpack 25L",
+        "slug": "canvas-everyday-backpack-25l",
+        "description": "Canvas Everyday Backpack 25L \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "fashion",
+        "brandId": "canvasco",
+        "basePrice": 99900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/canvas-everyday-backpack-25l.svg",
+            "altText": "Canvas Everyday Backpack 25L",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-CANVAS-EVERYDAY-BACKPACK",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "fashion",
+          "canvasco",
+          "canvas",
+          "everyday",
+          "backpack"
+        ],
+        "ratingAverage": 4,
+        "ratingCount": 2221,
+        "category": "Fashion",
+        "brand": "CanvasCo",
+        "mrp": 199900,
+        "stock": 142,
+        "emoji": "\ud83d\udc5f"
+      },
+      {
+        "_id": "demo-21",
+        "name": "KitchenPro Air Fryer 5.5L Digital",
+        "slug": "kitchenpro-air-fryer-5-5l-digital",
+        "description": "KitchenPro Air Fryer 5.5L Digital \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "home-kitchen",
+        "brandId": "kitchenpro",
+        "basePrice": 499900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/kitchenpro-air-fryer-5-5l-digital.svg",
+            "altText": "KitchenPro Air Fryer 5.5L Digital",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-KITCHENPRO-AIR-FRYER-5-5",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "home & kitchen",
+          "kitchenpro",
+          "kitchenpro",
+          "air",
+          "fryer"
+        ],
+        "ratingAverage": 4.4,
+        "ratingCount": 1143,
+        "category": "Home & Kitchen",
+        "brand": "KitchenPro",
+        "mrp": 999900,
+        "stock": 25,
+        "emoji": "\ud83c\udf73"
+      },
+      {
+        "_id": "demo-22",
+        "name": "BrewMaster Espresso Coffee Maker",
+        "slug": "brewmaster-espresso-coffee-maker",
+        "description": "BrewMaster Espresso Coffee Maker \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "home-kitchen",
+        "brandId": "brewmaster",
+        "basePrice": 699900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/brewmaster-espresso-coffee-maker.svg",
+            "altText": "BrewMaster Espresso Coffee Maker",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-BREWMASTER-ESPRESSO-COFF",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "home & kitchen",
+          "brewmaster",
+          "brewmaster",
+          "espresso",
+          "coffee"
+        ],
+        "ratingAverage": 4.1,
+        "ratingCount": 1249,
+        "category": "Home & Kitchen",
+        "brand": "BrewMaster",
+        "mrp": 1299900,
+        "stock": 38,
+        "emoji": "\ud83c\udf73"
+      },
+      {
+        "_id": "demo-23",
+        "name": "NonStick Cookware Set 10 Pieces",
+        "slug": "nonstick-cookware-set-10-pieces",
+        "description": "NonStick Cookware Set 10 Pieces \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "home-kitchen",
+        "brandId": "cookwell",
+        "basePrice": 249900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/nonstick-cookware-set-10-pieces.svg",
+            "altText": "NonStick Cookware Set 10 Pieces",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-NONSTICK-COOKWARE-SET-10",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "home & kitchen",
+          "cookwell",
+          "nonstick",
+          "cookware",
+          "set"
+        ],
+        "ratingAverage": 4.8,
+        "ratingCount": 1355,
+        "category": "Home & Kitchen",
+        "brand": "CookWell",
+        "mrp": 499900,
+        "stock": 51,
+        "emoji": "\ud83c\udf73"
+      },
+      {
+        "_id": "demo-24",
+        "name": "AromaMist Ultrasonic Humidifier",
+        "slug": "aromamist-ultrasonic-humidifier",
+        "description": "AromaMist Ultrasonic Humidifier \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "home-kitchen",
+        "brandId": "aromamist",
+        "basePrice": 129900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/aromamist-ultrasonic-humidifier.svg",
+            "altText": "AromaMist Ultrasonic Humidifier",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-AROMAMIST-ULTRASONIC-HUM",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "home & kitchen",
+          "aromamist",
+          "aromamist",
+          "ultrasonic",
+          "humidifier"
+        ],
+        "ratingAverage": 4.5,
+        "ratingCount": 1492,
+        "category": "Home & Kitchen",
+        "brand": "AromaMist",
+        "mrp": 259900,
+        "stock": 64,
+        "emoji": "\ud83c\udf73"
+      },
+      {
+        "_id": "demo-25",
+        "name": "RoboClean Robot Vacuum Smart Mapping",
+        "slug": "roboclean-robot-vacuum-smart-mapping",
+        "description": "RoboClean Robot Vacuum Smart Mapping \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "home-kitchen",
+        "brandId": "roboclean",
+        "basePrice": 1499900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/roboclean-robot-vacuum-smart-mapping.svg",
+            "altText": "RoboClean Robot Vacuum Smart Mapping",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-ROBOCLEAN-ROBOT-VACUUM-S",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "home & kitchen",
+          "roboclean",
+          "roboclean",
+          "robot",
+          "vacuum"
+        ],
+        "ratingAverage": 4.2,
+        "ratingCount": 1784,
+        "category": "Home & Kitchen",
+        "brand": "RoboClean",
+        "mrp": 2499900,
+        "stock": 77,
+        "emoji": "\ud83c\udf73"
+      },
+      {
+        "_id": "demo-26",
+        "name": "SteelFlask 1L Insulated Bottle",
+        "slug": "steelflask-1l-insulated-bottle",
+        "description": "SteelFlask 1L Insulated Bottle \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "home-kitchen",
+        "brandId": "steelflask",
+        "basePrice": 59900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/steelflask-1l-insulated-bottle.svg",
+            "altText": "SteelFlask 1L Insulated Bottle",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-STEELFLASK-1L-INSULATED-",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "home & kitchen",
+          "steelflask",
+          "steelflask",
+          "1l",
+          "insulated"
+        ],
+        "ratingAverage": 4.9,
+        "ratingCount": 1735,
+        "category": "Home & Kitchen",
+        "brand": "SteelFlask",
+        "mrp": 119900,
+        "stock": 90,
+        "emoji": "\ud83c\udf73"
+      },
+      {
+        "_id": "demo-27",
+        "name": "ErgoSit Office Chair Lumbar Support",
+        "slug": "ergosit-office-chair-lumbar-support",
+        "description": "ErgoSit Office Chair Lumbar Support \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "home-kitchen",
+        "brandId": "ergosit",
+        "basePrice": 799900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/ergosit-office-chair-lumbar-support.svg",
+            "altText": "ErgoSit Office Chair Lumbar Support",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-ERGOSIT-OFFICE-CHAIR-LUM",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "home & kitchen",
+          "ergosit",
+          "ergosit",
+          "office",
+          "chair"
+        ],
+        "ratingAverage": 4.6,
+        "ratingCount": 2027,
+        "category": "Home & Kitchen",
+        "brand": "ErgoSit",
+        "mrp": 1499900,
+        "stock": 103,
+        "emoji": "\ud83c\udf73"
+      },
+      {
+        "_id": "demo-28",
+        "name": "LumiGlow LED Table Lamp Touch Dimmer",
+        "slug": "lumiglow-led-table-lamp-touch-dimmer",
+        "description": "LumiGlow LED Table Lamp Touch Dimmer \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "home-kitchen",
+        "brandId": "lumiglow",
+        "basePrice": 89900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/lumiglow-led-table-lamp-touch-dimmer.svg",
+            "altText": "LumiGlow LED Table Lamp Touch Dimmer",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-LUMIGLOW-LED-TABLE-LAMP-",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "home & kitchen",
+          "lumiglow",
+          "lumiglow",
+          "led",
+          "table"
+        ],
+        "ratingAverage": 4.3,
+        "ratingCount": 2195,
+        "category": "Home & Kitchen",
+        "brand": "LumiGlow",
+        "mrp": 179900,
+        "stock": 116,
+        "emoji": "\ud83c\udf73"
+      },
+      {
+        "_id": "demo-29",
+        "name": "FreshStore Airtight Containers Set of 12",
+        "slug": "freshstore-airtight-containers-set-of-12",
+        "description": "FreshStore Airtight Containers Set of 12 \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "home-kitchen",
+        "brandId": "freshstore",
+        "basePrice": 79900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/freshstore-airtight-containers-set-of-12.svg",
+            "altText": "FreshStore Airtight Containers Set of 12",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-FRESHSTORE-AIRTIGHT-CONT",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "home & kitchen",
+          "freshstore",
+          "freshstore",
+          "airtight",
+          "containers"
+        ],
+        "ratingAverage": 4,
+        "ratingCount": 2456,
+        "category": "Home & Kitchen",
+        "brand": "FreshStore",
+        "mrp": 159900,
+        "stock": 129,
+        "emoji": "\ud83c\udf73"
+      },
+      {
+        "_id": "demo-30",
+        "name": "PureAir HEPA Air Purifier",
+        "slug": "pureair-hepa-air-purifier",
+        "description": "PureAir HEPA Air Purifier \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "home-kitchen",
+        "brandId": "pureair",
+        "basePrice": 899900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/pureair-hepa-air-purifier.svg",
+            "altText": "PureAir HEPA Air Purifier",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-PUREAIR-HEPA-AIR-PURIFIE",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "home & kitchen",
+          "pureair",
+          "pureair",
+          "hepa",
+          "air"
+        ],
+        "ratingAverage": 4.7,
+        "ratingCount": 2128,
+        "category": "Home & Kitchen",
+        "brand": "PureAir",
+        "mrp": 1599900,
+        "stock": 142,
+        "emoji": "\ud83c\udf73"
+      },
+      {
+        "_id": "demo-31",
+        "name": "GlowUp Vitamin C Face Serum 30ml",
+        "slug": "glowup-vitamin-c-face-serum-30ml",
+        "description": "GlowUp Vitamin C Face Serum 30ml \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "beauty-personal-care",
+        "brandId": "glowup",
+        "basePrice": 49900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/glowup-vitamin-c-face-serum-30ml.svg",
+            "altText": "GlowUp Vitamin C Face Serum 30ml",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-GLOWUP-VITAMIN-C-FACE-SE",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "beauty & personal care",
+          "glowup",
+          "glowup",
+          "vitamin",
+          "c"
+        ],
+        "ratingAverage": 4.2,
+        "ratingCount": 1112,
+        "category": "Beauty & Personal Care",
+        "brand": "GlowUp",
+        "mrp": 99900,
+        "stock": 25,
+        "emoji": "\u2728"
+      },
+      {
+        "_id": "demo-32",
+        "name": "SilkHair Keratin Shampoo 400ml",
+        "slug": "silkhair-keratin-shampoo-400ml",
+        "description": "SilkHair Keratin Shampoo 400ml \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "beauty-personal-care",
+        "brandId": "silkhair",
+        "basePrice": 34900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/silkhair-keratin-shampoo-400ml.svg",
+            "altText": "SilkHair Keratin Shampoo 400ml",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-SILKHAIR-KERATIN-SHAMPOO",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "beauty & personal care",
+          "silkhair",
+          "silkhair",
+          "keratin",
+          "shampoo"
+        ],
+        "ratingAverage": 4.9,
+        "ratingCount": 1187,
+        "category": "Beauty & Personal Care",
+        "brand": "SilkHair",
+        "mrp": 69900,
+        "stock": 38,
+        "emoji": "\u2728"
+      },
+      {
+        "_id": "demo-33",
+        "name": "MatteFinish Long-Lasting Lipstick",
+        "slug": "mattefinish-long-lasting-lipstick",
+        "description": "MatteFinish Long-Lasting Lipstick \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "beauty-personal-care",
+        "brandId": "mattefinish",
+        "basePrice": 29900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/mattefinish-long-lasting-lipstick.svg",
+            "altText": "MatteFinish Long-Lasting Lipstick",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-MATTEFINISH-LONG-LASTING",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "beauty & personal care",
+          "mattefinish",
+          "mattefinish",
+          "long-lasting",
+          "lipstick"
+        ],
+        "ratingAverage": 4.6,
+        "ratingCount": 1417,
+        "category": "Beauty & Personal Care",
+        "brand": "MatteFinish",
+        "mrp": 59900,
+        "stock": 51,
+        "emoji": "\u2728"
+      },
+      {
+        "_id": "demo-34",
+        "name": "BeardCraft Beard Trimmer Waterproof",
+        "slug": "beardcraft-beard-trimmer-waterproof",
+        "description": "BeardCraft Beard Trimmer Waterproof \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "beauty-personal-care",
+        "brandId": "beardcraft",
+        "basePrice": 119900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/beardcraft-beard-trimmer-waterproof.svg",
+            "altText": "BeardCraft Beard Trimmer Waterproof",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-BEARDCRAFT-BEARD-TRIMMER",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "beauty & personal care",
+          "beardcraft",
+          "beardcraft",
+          "beard",
+          "trimmer"
+        ],
+        "ratingAverage": 4.3,
+        "ratingCount": 1616,
+        "category": "Beauty & Personal Care",
+        "brand": "BeardCraft",
+        "mrp": 239900,
+        "stock": 64,
+        "emoji": "\u2728"
+      },
+      {
+        "_id": "demo-35",
+        "name": "HydraBoost Moisturizer Gel 200ml",
+        "slug": "hydraboost-moisturizer-gel-200ml",
+        "description": "HydraBoost Moisturizer Gel 200ml \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "beauty-personal-care",
+        "brandId": "hydraboost",
+        "basePrice": 39900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/hydraboost-moisturizer-gel-200ml.svg",
+            "altText": "HydraBoost Moisturizer Gel 200ml",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-HYDRABOOST-MOISTURIZER-G",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "beauty & personal care",
+          "hydraboost",
+          "hydraboost",
+          "moisturizer",
+          "gel"
+        ],
+        "ratingAverage": 4,
+        "ratingCount": 1660,
+        "category": "Beauty & Personal Care",
+        "brand": "HydraBoost",
+        "mrp": 79900,
+        "stock": 77,
+        "emoji": "\u2728"
+      },
+      {
+        "_id": "demo-36",
+        "name": "SunShield SPF 50 Sunscreen",
+        "slug": "sunshield-spf-50-sunscreen",
+        "description": "SunShield SPF 50 Sunscreen \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "beauty-personal-care",
+        "brandId": "sunshield",
+        "basePrice": 44900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/sunshield-spf-50-sunscreen.svg",
+            "altText": "SunShield SPF 50 Sunscreen",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-SUNSHIELD-SPF-50-SUNSCRE",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "beauty & personal care",
+          "sunshield",
+          "sunshield",
+          "spf",
+          "50"
+        ],
+        "ratingAverage": 4.7,
+        "ratingCount": 1611,
+        "category": "Beauty & Personal Care",
+        "brand": "SunShield",
+        "mrp": 89900,
+        "stock": 90,
+        "emoji": "\u2728"
+      },
+      {
+        "_id": "demo-37",
+        "name": "Electric Sonic Toothbrush 5 Modes",
+        "slug": "electric-sonic-toothbrush-5-modes",
+        "description": "Electric Sonic Toothbrush 5 Modes \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "beauty-personal-care",
+        "brandId": "dentapro",
+        "basePrice": 149900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/electric-sonic-toothbrush-5-modes.svg",
+            "altText": "Electric Sonic Toothbrush 5 Modes",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-ELECTRIC-SONIC-TOOTHBRUS",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "beauty & personal care",
+          "dentapro",
+          "electric",
+          "sonic",
+          "toothbrush"
+        ],
+        "ratingAverage": 4.4,
+        "ratingCount": 1965,
+        "category": "Beauty & Personal Care",
+        "brand": "DentaPro",
+        "mrp": 299900,
+        "stock": 103,
+        "emoji": "\u2728"
+      },
+      {
+        "_id": "demo-38",
+        "name": "HerbalRoots Hair Oil Ayurvedic 200ml",
+        "slug": "herbalroots-hair-oil-ayurvedic-200ml",
+        "description": "HerbalRoots Hair Oil Ayurvedic 200ml \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "beauty-personal-care",
+        "brandId": "herbalroots",
+        "basePrice": 29900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/herbalroots-hair-oil-ayurvedic-200ml.svg",
+            "altText": "HerbalRoots Hair Oil Ayurvedic 200ml",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-HERBALROOTS-HAIR-OIL-AYU",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "beauty & personal care",
+          "herbalroots",
+          "herbalroots",
+          "hair",
+          "oil"
+        ],
+        "ratingAverage": 4.1,
+        "ratingCount": 2195,
+        "category": "Beauty & Personal Care",
+        "brand": "HerbalRoots",
+        "mrp": 59900,
+        "stock": 116,
+        "emoji": "\u2728"
+      },
+      {
+        "_id": "demo-39",
+        "name": "NailArt Gel Polish Kit 12 Shades",
+        "slug": "nailart-gel-polish-kit-12-shades",
+        "description": "NailArt Gel Polish Kit 12 Shades \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "beauty-personal-care",
+        "brandId": "nailart",
+        "basePrice": 69900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/nailart-gel-polish-kit-12-shades.svg",
+            "altText": "NailArt Gel Polish Kit 12 Shades",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-NAILART-GEL-POLISH-KIT-1",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "beauty & personal care",
+          "nailart",
+          "nailart",
+          "gel",
+          "polish"
+        ],
+        "ratingAverage": 4.8,
+        "ratingCount": 2208,
+        "category": "Beauty & Personal Care",
+        "brand": "NailArt",
+        "mrp": 139900,
+        "stock": 129,
+        "emoji": "\u2728"
+      },
+      {
+        "_id": "demo-40",
+        "name": "AromaSpa Essential Oils Set of 6",
+        "slug": "aromaspa-essential-oils-set-of-6",
+        "description": "AromaSpa Essential Oils Set of 6 \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "beauty-personal-care",
+        "brandId": "aromaspa",
+        "basePrice": 54900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/aromaspa-essential-oils-set-of-6.svg",
+            "altText": "AromaSpa Essential Oils Set of 6",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-AROMASPA-ESSENTIAL-OILS-",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "beauty & personal care",
+          "aromaspa",
+          "aromaspa",
+          "essential",
+          "oils"
+        ],
+        "ratingAverage": 4.5,
+        "ratingCount": 2345,
+        "category": "Beauty & Personal Care",
+        "brand": "AromaSpa",
+        "mrp": 109900,
+        "stock": 142,
+        "emoji": "\u2728"
+      },
+      {
+        "_id": "demo-41",
+        "name": "FlexBand Resistance Bands Set of 5",
+        "slug": "flexband-resistance-bands-set-of-5",
+        "description": "FlexBand Resistance Bands Set of 5 \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "sports-fitness",
+        "brandId": "flexband",
+        "basePrice": 49900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/flexband-resistance-bands-set-of-5.svg",
+            "altText": "FlexBand Resistance Bands Set of 5",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-FLEXBAND-RESISTANCE-BAND",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "sports & fitness",
+          "flexband",
+          "flexband",
+          "resistance",
+          "bands"
+        ],
+        "ratingAverage": 4.6,
+        "ratingCount": 1174,
+        "category": "Sports & Fitness",
+        "brand": "FlexBand",
+        "mrp": 99900,
+        "stock": 25,
+        "emoji": "\ud83c\udfcb\ufe0f"
+      },
+      {
+        "_id": "demo-42",
+        "name": "ProGrip Yoga Mat 6mm Anti-Skid",
+        "slug": "progrip-yoga-mat-6mm-anti-skid",
+        "description": "ProGrip Yoga Mat 6mm Anti-Skid \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "sports-fitness",
+        "brandId": "progrip",
+        "basePrice": 69900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/progrip-yoga-mat-6mm-anti-skid.svg",
+            "altText": "ProGrip Yoga Mat 6mm Anti-Skid",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-PROGRIP-YOGA-MAT-6MM-ANT",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "sports & fitness",
+          "progrip",
+          "progrip",
+          "yoga",
+          "mat"
+        ],
+        "ratingAverage": 4.3,
+        "ratingCount": 1187,
+        "category": "Sports & Fitness",
+        "brand": "ProGrip",
+        "mrp": 139900,
+        "stock": 38,
+        "emoji": "\ud83c\udfcb\ufe0f"
+      },
+      {
+        "_id": "demo-43",
+        "name": "Adjustable Dumbbell Set 20kg",
+        "slug": "adjustable-dumbbell-set-20kg",
+        "description": "Adjustable Dumbbell Set 20kg \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "sports-fitness",
+        "brandId": "ironcore",
+        "basePrice": 349900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/adjustable-dumbbell-set-20kg.svg",
+            "altText": "Adjustable Dumbbell Set 20kg",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-ADJUSTABLE-DUMBBELL-SET-",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "sports & fitness",
+          "ironcore",
+          "adjustable",
+          "dumbbell",
+          "set"
+        ],
+        "ratingAverage": 4,
+        "ratingCount": 1262,
+        "category": "Sports & Fitness",
+        "brand": "IronCore",
+        "mrp": 699900,
+        "stock": 51,
+        "emoji": "\ud83c\udfcb\ufe0f"
+      },
+      {
+        "_id": "demo-44",
+        "name": "HydroRun Sports Water Bottle 750ml",
+        "slug": "hydrorun-sports-water-bottle-750ml",
+        "description": "HydroRun Sports Water Bottle 750ml \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "sports-fitness",
+        "brandId": "hydrorun",
+        "basePrice": 39900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/hydrorun-sports-water-bottle-750ml.svg",
+            "altText": "HydroRun Sports Water Bottle 750ml",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-HYDRORUN-SPORTS-WATER-BO",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "sports & fitness",
+          "hydrorun",
+          "hydrorun",
+          "sports",
+          "water"
+        ],
+        "ratingAverage": 4.7,
+        "ratingCount": 1585,
+        "category": "Sports & Fitness",
+        "brand": "HydroRun",
+        "mrp": 79900,
+        "stock": 64,
+        "emoji": "\ud83c\udfcb\ufe0f"
+      },
+      {
+        "_id": "demo-45",
+        "name": "SpeedRope Digital Jump Rope",
+        "slug": "speedrope-digital-jump-rope",
+        "description": "SpeedRope Digital Jump Rope \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "sports-fitness",
+        "brandId": "speedrope",
+        "basePrice": 59900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/speedrope-digital-jump-rope.svg",
+            "altText": "SpeedRope Digital Jump Rope",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-SPEEDROPE-DIGITAL-JUMP-R",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "sports & fitness",
+          "speedrope",
+          "speedrope",
+          "digital",
+          "jump"
+        ],
+        "ratingAverage": 4.4,
+        "ratingCount": 1505,
+        "category": "Sports & Fitness",
+        "brand": "SpeedRope",
+        "mrp": 119900,
+        "stock": 77,
+        "emoji": "\ud83c\udfcb\ufe0f"
+      },
+      {
+        "_id": "demo-46",
+        "name": "TrekLite Camping Tent 4 Person",
+        "slug": "treklite-camping-tent-4-person",
+        "description": "TrekLite Camping Tent 4 Person \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "sports-fitness",
+        "brandId": "treklite",
+        "basePrice": 399900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/treklite-camping-tent-4-person.svg",
+            "altText": "TrekLite Camping Tent 4 Person",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-TREKLITE-CAMPING-TENT-4-",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "sports & fitness",
+          "treklite",
+          "treklite",
+          "camping",
+          "tent"
+        ],
+        "ratingAverage": 4.1,
+        "ratingCount": 1735,
+        "category": "Sports & Fitness",
+        "brand": "TrekLite",
+        "mrp": 799900,
+        "stock": 90,
+        "emoji": "\ud83c\udfcb\ufe0f"
+      },
+      {
+        "_id": "demo-47",
+        "name": "CyclePro Helmet Lightweight",
+        "slug": "cyclepro-helmet-lightweight",
+        "description": "CyclePro Helmet Lightweight \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "sports-fitness",
+        "brandId": "cyclepro",
+        "basePrice": 99900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/cyclepro-helmet-lightweight.svg",
+            "altText": "CyclePro Helmet Lightweight",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-CYCLEPRO-HELMET-LIGHTWEI",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "sports & fitness",
+          "cyclepro",
+          "cyclepro",
+          "helmet",
+          "lightweight"
+        ],
+        "ratingAverage": 4.8,
+        "ratingCount": 1779,
+        "category": "Sports & Fitness",
+        "brand": "CyclePro",
+        "mrp": 199900,
+        "stock": 103,
+        "emoji": "\ud83c\udfcb\ufe0f"
+      },
+      {
+        "_id": "demo-48",
+        "name": "MuscleRoll Foam Roller Deep Tissue",
+        "slug": "muscleroll-foam-roller-deep-tissue",
+        "description": "MuscleRoll Foam Roller Deep Tissue \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "sports-fitness",
+        "brandId": "muscleroll",
+        "basePrice": 54900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/muscleroll-foam-roller-deep-tissue.svg",
+            "altText": "MuscleRoll Foam Roller Deep Tissue",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-MUSCLEROLL-FOAM-ROLLER-D",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "sports & fitness",
+          "muscleroll",
+          "muscleroll",
+          "foam",
+          "roller"
+        ],
+        "ratingAverage": 4.5,
+        "ratingCount": 2133,
+        "category": "Sports & Fitness",
+        "brand": "MuscleRoll",
+        "mrp": 109900,
+        "stock": 116,
+        "emoji": "\ud83c\udfcb\ufe0f"
+      },
+      {
+        "_id": "demo-49",
+        "name": "Badminton Pro Racket Carbon",
+        "slug": "badminton-pro-racket-carbon",
+        "description": "Badminton Pro Racket Carbon \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "sports-fitness",
+        "brandId": "smashpro",
+        "basePrice": 129900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/badminton-pro-racket-carbon.svg",
+            "altText": "Badminton Pro Racket Carbon",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-BADMINTON-PRO-RACKET-CAR",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "sports & fitness",
+          "smashpro",
+          "badminton",
+          "pro",
+          "racket"
+        ],
+        "ratingAverage": 4.2,
+        "ratingCount": 2053,
+        "category": "Sports & Fitness",
+        "brand": "SmashPro",
+        "mrp": 259900,
+        "stock": 129,
+        "emoji": "\ud83c\udfcb\ufe0f"
+      },
+      {
+        "_id": "demo-50",
+        "name": "Fitness Tracker Band Heart Rate",
+        "slug": "fitness-tracker-band-heart-rate",
+        "description": "Fitness Tracker Band Heart Rate \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "sports-fitness",
+        "brandId": "pulsefit",
+        "basePrice": 149900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/fitness-tracker-band-heart-rate.svg",
+            "altText": "Fitness Tracker Band Heart Rate",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-FITNESS-TRACKER-BAND-HEA",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "sports & fitness",
+          "pulsefit",
+          "fitness",
+          "tracker",
+          "band"
+        ],
+        "ratingAverage": 4.9,
+        "ratingCount": 2314,
+        "category": "Sports & Fitness",
+        "brand": "PulseFit",
+        "mrp": 299900,
+        "stock": 142,
+        "emoji": "\ud83c\udfcb\ufe0f"
+      },
+      {
+        "_id": "demo-51",
+        "name": "Atomic Habits Style Self-Growth Guide",
+        "slug": "atomic-habits-style-self-growth-guide",
+        "description": "Atomic Habits Style Self-Growth Guide \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "books-more",
+        "brandId": "mindbooks",
+        "basePrice": 34900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/atomic-habits-style-self-growth-guide.svg",
+            "altText": "Atomic Habits Style Self-Growth Guide",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-ATOMIC-HABITS-STYLE-SELF",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "books & more",
+          "mindbooks",
+          "atomic",
+          "habits",
+          "style"
+        ],
+        "ratingAverage": 4.2,
+        "ratingCount": 1267,
+        "category": "Books & More",
+        "brand": "MindBooks",
+        "mrp": 69900,
+        "stock": 25,
+        "emoji": "\ud83d\udcda"
+      },
+      {
+        "_id": "demo-52",
+        "name": "The Startup Playbook Business Guide",
+        "slug": "the-startup-playbook-business-guide",
+        "description": "The Startup Playbook Business Guide \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "books-more",
+        "brandId": "bizpress",
+        "basePrice": 49900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/the-startup-playbook-business-guide.svg",
+            "altText": "The Startup Playbook Business Guide",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-THE-STARTUP-PLAYBOOK-BUS",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "books & more",
+          "bizpress",
+          "the",
+          "startup",
+          "playbook"
+        ],
+        "ratingAverage": 4.9,
+        "ratingCount": 1342,
+        "category": "Books & More",
+        "brand": "BizPress",
+        "mrp": 99900,
+        "stock": 38,
+        "emoji": "\ud83d\udcda"
+      },
+      {
+        "_id": "demo-53",
+        "name": "Python Programming Complete Handbook",
+        "slug": "python-programming-complete-handbook",
+        "description": "Python Programming Complete Handbook \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "books-more",
+        "brandId": "codebooks",
+        "basePrice": 79900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/python-programming-complete-handbook.svg",
+            "altText": "Python Programming Complete Handbook",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-PYTHON-PROGRAMMING-COMPL",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "books & more",
+          "codebooks",
+          "python",
+          "programming",
+          "complete"
+        ],
+        "ratingAverage": 4.6,
+        "ratingCount": 1510,
+        "category": "Books & More",
+        "brand": "CodeBooks",
+        "mrp": 149900,
+        "stock": 51,
+        "emoji": "\ud83d\udcda"
+      },
+      {
+        "_id": "demo-54",
+        "name": "Indian History Illustrated Edition",
+        "slug": "indian-history-illustrated-edition",
+        "description": "Indian History Illustrated Edition \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "books-more",
+        "brandId": "heritage",
+        "basePrice": 59900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/indian-history-illustrated-edition.svg",
+            "altText": "Indian History Illustrated Edition",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-INDIAN-HISTORY-ILLUSTRAT",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "books & more",
+          "heritage",
+          "indian",
+          "history",
+          "illustrated"
+        ],
+        "ratingAverage": 4.3,
+        "ratingCount": 1585,
+        "category": "Books & More",
+        "brand": "Heritage",
+        "mrp": 119900,
+        "stock": 64,
+        "emoji": "\ud83d\udcda"
+      },
+      {
+        "_id": "demo-55",
+        "name": "Kids Story Collection 50 Tales",
+        "slug": "kids-story-collection-50-tales",
+        "description": "Kids Story Collection 50 Tales \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "books-more",
+        "brandId": "littlereaders",
+        "basePrice": 39900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/kids-story-collection-50-tales.svg",
+            "altText": "Kids Story Collection 50 Tales",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-KIDS-STORY-COLLECTION-50",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "books & more",
+          "littlereaders",
+          "kids",
+          "story",
+          "collection"
+        ],
+        "ratingAverage": 4,
+        "ratingCount": 1598,
+        "category": "Books & More",
+        "brand": "LittleReaders",
+        "mrp": 79900,
+        "stock": 77,
+        "emoji": "\ud83d\udcda"
+      },
+      {
+        "_id": "demo-56",
+        "name": "Yoga & Mindfulness Daily Journal",
+        "slug": "yoga-mindfulness-daily-journal",
+        "description": "Yoga & Mindfulness Daily Journal \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "books-more",
+        "brandId": "calmmind",
+        "basePrice": 29900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/yoga-mindfulness-daily-journal.svg",
+            "altText": "Yoga & Mindfulness Daily Journal",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-YOGA-MINDFULNESS-DAILY-J",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "books & more",
+          "calmmind",
+          "yoga",
+          "&",
+          "mindfulness"
+        ],
+        "ratingAverage": 4.7,
+        "ratingCount": 1797,
+        "category": "Books & More",
+        "brand": "CalmMind",
+        "mrp": 59900,
+        "stock": 90,
+        "emoji": "\ud83d\udcda"
+      },
+      {
+        "_id": "demo-57",
+        "name": "Finance Basics Investing for Beginners",
+        "slug": "finance-basics-investing-for-beginners",
+        "description": "Finance Basics Investing for Beginners \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "books-more",
+        "brandId": "moneywise",
+        "basePrice": 44900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/finance-basics-investing-for-beginners.svg",
+            "altText": "Finance Basics Investing for Beginners",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-FINANCE-BASICS-INVESTING",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "books & more",
+          "moneywise",
+          "finance",
+          "basics",
+          "investing"
+        ],
+        "ratingAverage": 4.4,
+        "ratingCount": 2120,
+        "category": "Books & More",
+        "brand": "MoneyWise",
+        "mrp": 89900,
+        "stock": 103,
+        "emoji": "\ud83d\udcda"
+      },
+      {
+        "_id": "demo-58",
+        "name": "Science Wonders Illustrated Encyclopedia",
+        "slug": "science-wonders-illustrated-encyclopedia",
+        "description": "Science Wonders Illustrated Encyclopedia \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "books-more",
+        "brandId": "curio",
+        "basePrice": 89900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/science-wonders-illustrated-encyclopedia.svg",
+            "altText": "Science Wonders Illustrated Encyclopedia",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-SCIENCE-WONDERS-ILLUSTRA",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "books & more",
+          "curio",
+          "science",
+          "wonders",
+          "illustrated"
+        ],
+        "ratingAverage": 4.1,
+        "ratingCount": 2319,
+        "category": "Books & More",
+        "brand": "Curio",
+        "mrp": 179900,
+        "stock": 116,
+        "emoji": "\ud83d\udcda"
+      },
+      {
+        "_id": "demo-59",
+        "name": "Cooking Masterclass Indian Recipes",
+        "slug": "cooking-masterclass-indian-recipes",
+        "description": "Cooking Masterclass Indian Recipes \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "books-more",
+        "brandId": "spiceroute",
+        "basePrice": 54900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/cooking-masterclass-indian-recipes.svg",
+            "altText": "Cooking Masterclass Indian Recipes",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-COOKING-MASTERCLASS-INDI",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "books & more",
+          "spiceroute",
+          "cooking",
+          "masterclass",
+          "indian"
+        ],
+        "ratingAverage": 4.8,
+        "ratingCount": 2270,
+        "category": "Books & More",
+        "brand": "SpiceRoute",
+        "mrp": 109900,
+        "stock": 129,
+        "emoji": "\ud83d\udcda"
+      },
+      {
+        "_id": "demo-60",
+        "name": "Travel India Coffee Table Book",
+        "slug": "travel-india-coffee-table-book",
+        "description": "Travel India Coffee Table Book \u2014 quality-checked demo product with fast delivery, easy returns and great value for everyday use.",
+        "categoryId": "books-more",
+        "brandId": "wanderpress",
+        "basePrice": 99900,
+        "currency": "INR",
+        "status": "active",
+        "images": [
+          {
+            "url": "images/products/travel-india-coffee-table-book.svg",
+            "altText": "Travel India Coffee Table Book",
+            "isPrimary": true,
+            "order": 0
+          }
+        ],
+        "variants": [
+          {
+            "sku": "DEMO-TRAVEL-INDIA-COFFEE-TABL",
+            "isDefault": true
+          }
+        ],
+        "searchKeywords": [
+          "books & more",
+          "wanderpress",
+          "travel",
+          "india",
+          "coffee"
+        ],
+        "ratingAverage": 4.5,
+        "ratingCount": 2283,
+        "category": "Books & More",
+        "brand": "WanderPress",
+        "mrp": 199900,
+        "stock": 142,
+        "emoji": "\ud83d\udcda"
+      }
+    ]
+  }
+}
