@@ -99,3 +99,5 @@ established:
 ### Sprint 14–15 — Revenue Dashboard + Analytics ✅ Complete (0.15.0)
 
 ### Sprint 18 — Automation Layer ✅ Complete (0.18.0)
+
+### Sprint 16–17 — Deployment + CI/CD ✅ Complete (0.19.0)

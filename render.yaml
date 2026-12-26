@@ -1,0 +1,21 @@
+# Free-tier deployment blueprint (Render). No paid services required:
+# pair with a free MongoDB Atlas cluster and set MONGO_URI in dashboard.
+services:
+  - type: web
+    name: ai-commerce-os
+    runtime: docker
+    plan: free
+    healthCheckPath: /health/live
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: AI_PROVIDER
+        value: mock

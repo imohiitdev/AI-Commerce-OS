@@ -236,3 +236,8 @@ pre-1.0.
 ## 0.18.0 — Sprint 18 Automation Layer
 - n8n/Zapier webhook subscriptions for domain events, HMAC-SHA256 signed, retry + delivery log, SSRF guard
 - Inbound automation events via `POST /api/v1/automation/inbound` (shared secret `N8N_WEBHOOK_SECRET`)
+
+## 0.19.0 — Sprints 16–17 Deployment + CI/CD
+- GitHub Actions CI: tests on Node 20/22 + Docker build on every push/PR
+- `render.yaml` free-tier deployment blueprint (Docker, health check)
+- Note: `.github/workflows/ci.yml` is ready in-repo locally; the GitHub App needs `workflows` permission to push it — add via GitHub web UI or grant permission.
