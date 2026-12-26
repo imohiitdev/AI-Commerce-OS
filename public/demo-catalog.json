@@ -13,7 +13,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/novapods-pro-wireless-earbuds-with-anc/600/400",
+            "url": "/images/products/novapods-pro-wireless-earbuds-with-anc.svg",
             "altText": "NovaPods Pro Wireless Earbuds with ANC",
             "isPrimary": true,
             "order": 0
@@ -52,7 +52,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/aerobook-14-laptop-intel-i5-16gb-512gb-ssd/600/400",
+            "url": "/images/products/aerobook-14-laptop-intel-i5-16gb-512gb-ssd.svg",
             "altText": "AeroBook 14 Laptop Intel i5 16GB 512GB SSD",
             "isPrimary": true,
             "order": 0
@@ -91,7 +91,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/pulsefit-smartwatch-amoled-bluetooth-calling/600/400",
+            "url": "/images/products/pulsefit-smartwatch-amoled-bluetooth-calling.svg",
             "altText": "PulseFit Smartwatch AMOLED Bluetooth Calling",
             "isPrimary": true,
             "order": 0
@@ -130,7 +130,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/echobeam-bluetooth-speaker-20w-deep-bass/600/400",
+            "url": "/images/products/echobeam-bluetooth-speaker-20w-deep-bass.svg",
             "altText": "EchoBeam Bluetooth Speaker 20W Deep Bass",
             "isPrimary": true,
             "order": 0
@@ -169,7 +169,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/voltcore-20000mah-65w-fast-power-bank/600/400",
+            "url": "/images/products/voltcore-20000mah-65w-fast-power-bank.svg",
             "altText": "VoltCore 20000mAh 65W Fast Power Bank",
             "isPrimary": true,
             "order": 0
@@ -208,7 +208,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/pixelview-43-inch-4k-smart-tv/600/400",
+            "url": "/images/products/pixelview-43-inch-4k-smart-tv.svg",
             "altText": "PixelView 43 inch 4K Smart TV",
             "isPrimary": true,
             "order": 0
@@ -247,7 +247,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/mechtype-rgb-mechanical-keyboard/600/400",
+            "url": "/images/products/mechtype-rgb-mechanical-keyboard.svg",
             "altText": "MechType RGB Mechanical Keyboard",
             "isPrimary": true,
             "order": 0
@@ -286,7 +286,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/glidepro-wireless-mouse-silent-click/600/400",
+            "url": "/images/products/glidepro-wireless-mouse-silent-click.svg",
             "altText": "GlidePro Wireless Mouse Silent Click",
             "isPrimary": true,
             "order": 0
@@ -325,7 +325,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/soundmax-over-ear-headphones-60h-battery/600/400",
+            "url": "/images/products/soundmax-over-ear-headphones-60h-battery.svg",
             "altText": "SoundMax Over-Ear Headphones 60H Battery",
             "isPrimary": true,
             "order": 0
@@ -364,7 +364,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/camgo-4k-action-camera-waterproof/600/400",
+            "url": "/images/products/camgo-4k-action-camera-waterproof.svg",
             "altText": "CamGo 4K Action Camera Waterproof",
             "isPrimary": true,
             "order": 0
@@ -403,7 +403,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/urbanflex-men-s-running-shoes/600/400",
+            "url": "/images/products/urbanflex-men-s-running-shoes.svg",
             "altText": "UrbanFlex Men's Running Shoes",
             "isPrimary": true,
             "order": 0
@@ -442,7 +442,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/classic-cotton-casual-shirt-slim-fit/600/400",
+            "url": "/images/products/classic-cotton-casual-shirt-slim-fit.svg",
             "altText": "Classic Cotton Casual Shirt Slim Fit",
             "isPrimary": true,
             "order": 0
@@ -481,7 +481,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/denimcore-stretchable-jeans/600/400",
+            "url": "/images/products/denimcore-stretchable-jeans.svg",
             "altText": "DenimCore Stretchable Jeans",
             "isPrimary": true,
             "order": 0
@@ -520,7 +520,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/aria-women-s-floral-summer-dress/600/400",
+            "url": "/images/products/aria-women-s-floral-summer-dress.svg",
             "altText": "Aria Women's Floral Summer Dress",
             "isPrimary": true,
             "order": 0
@@ -559,7 +559,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/leathercraft-bifold-wallet-rfid-safe/600/400",
+            "url": "/images/products/leathercraft-bifold-wallet-rfid-safe.svg",
             "altText": "LeatherCraft Bifold Wallet RFID Safe",
             "isPrimary": true,
             "order": 0
@@ -598,7 +598,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/sunray-uv400-aviator-sunglasses/600/400",
+            "url": "/images/products/sunray-uv400-aviator-sunglasses.svg",
             "altText": "SunRay UV400 Aviator Sunglasses",
             "isPrimary": true,
             "order": 0
@@ -637,7 +637,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/trailstep-trekking-shoes-waterproof/600/400",
+            "url": "/images/products/trailstep-trekking-shoes-waterproof.svg",
             "altText": "TrailStep Trekking Shoes Waterproof",
             "isPrimary": true,
             "order": 0
@@ -676,7 +676,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/softknit-hoodie-winter-fleece/600/400",
+            "url": "/images/products/softknit-hoodie-winter-fleece.svg",
             "altText": "SoftKnit Hoodie Winter Fleece",
             "isPrimary": true,
             "order": 0
@@ -715,7 +715,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/chronosteel-analog-watch/600/400",
+            "url": "/images/products/chronosteel-analog-watch.svg",
             "altText": "ChronoSteel Analog Watch",
             "isPrimary": true,
             "order": 0
@@ -754,7 +754,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/canvas-everyday-backpack-25l/600/400",
+            "url": "/images/products/canvas-everyday-backpack-25l.svg",
             "altText": "Canvas Everyday Backpack 25L",
             "isPrimary": true,
             "order": 0
@@ -793,7 +793,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/kitchenpro-air-fryer-5-5l-digital/600/400",
+            "url": "/images/products/kitchenpro-air-fryer-5-5l-digital.svg",
             "altText": "KitchenPro Air Fryer 5.5L Digital",
             "isPrimary": true,
             "order": 0
@@ -832,7 +832,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/brewmaster-espresso-coffee-maker/600/400",
+            "url": "/images/products/brewmaster-espresso-coffee-maker.svg",
             "altText": "BrewMaster Espresso Coffee Maker",
             "isPrimary": true,
             "order": 0
@@ -871,7 +871,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/nonstick-cookware-set-10-pieces/600/400",
+            "url": "/images/products/nonstick-cookware-set-10-pieces.svg",
             "altText": "NonStick Cookware Set 10 Pieces",
             "isPrimary": true,
             "order": 0
@@ -910,7 +910,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/aromamist-ultrasonic-humidifier/600/400",
+            "url": "/images/products/aromamist-ultrasonic-humidifier.svg",
             "altText": "AromaMist Ultrasonic Humidifier",
             "isPrimary": true,
             "order": 0
@@ -949,7 +949,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/roboclean-robot-vacuum-smart-mapping/600/400",
+            "url": "/images/products/roboclean-robot-vacuum-smart-mapping.svg",
             "altText": "RoboClean Robot Vacuum Smart Mapping",
             "isPrimary": true,
             "order": 0
@@ -988,7 +988,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/steelflask-1l-insulated-bottle/600/400",
+            "url": "/images/products/steelflask-1l-insulated-bottle.svg",
             "altText": "SteelFlask 1L Insulated Bottle",
             "isPrimary": true,
             "order": 0
@@ -1027,7 +1027,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/ergosit-office-chair-lumbar-support/600/400",
+            "url": "/images/products/ergosit-office-chair-lumbar-support.svg",
             "altText": "ErgoSit Office Chair Lumbar Support",
             "isPrimary": true,
             "order": 0
@@ -1066,7 +1066,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/lumiglow-led-table-lamp-touch-dimmer/600/400",
+            "url": "/images/products/lumiglow-led-table-lamp-touch-dimmer.svg",
             "altText": "LumiGlow LED Table Lamp Touch Dimmer",
             "isPrimary": true,
             "order": 0
@@ -1105,7 +1105,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/freshstore-airtight-containers-set-of-12/600/400",
+            "url": "/images/products/freshstore-airtight-containers-set-of-12.svg",
             "altText": "FreshStore Airtight Containers Set of 12",
             "isPrimary": true,
             "order": 0
@@ -1144,7 +1144,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/pureair-hepa-air-purifier/600/400",
+            "url": "/images/products/pureair-hepa-air-purifier.svg",
             "altText": "PureAir HEPA Air Purifier",
             "isPrimary": true,
             "order": 0
@@ -1183,7 +1183,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/glowup-vitamin-c-face-serum-30ml/600/400",
+            "url": "/images/products/glowup-vitamin-c-face-serum-30ml.svg",
             "altText": "GlowUp Vitamin C Face Serum 30ml",
             "isPrimary": true,
             "order": 0
@@ -1222,7 +1222,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/silkhair-keratin-shampoo-400ml/600/400",
+            "url": "/images/products/silkhair-keratin-shampoo-400ml.svg",
             "altText": "SilkHair Keratin Shampoo 400ml",
             "isPrimary": true,
             "order": 0
@@ -1261,7 +1261,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/mattefinish-long-lasting-lipstick/600/400",
+            "url": "/images/products/mattefinish-long-lasting-lipstick.svg",
             "altText": "MatteFinish Long-Lasting Lipstick",
             "isPrimary": true,
             "order": 0
@@ -1300,7 +1300,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/beardcraft-beard-trimmer-waterproof/600/400",
+            "url": "/images/products/beardcraft-beard-trimmer-waterproof.svg",
             "altText": "BeardCraft Beard Trimmer Waterproof",
             "isPrimary": true,
             "order": 0
@@ -1339,7 +1339,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/hydraboost-moisturizer-gel-200ml/600/400",
+            "url": "/images/products/hydraboost-moisturizer-gel-200ml.svg",
             "altText": "HydraBoost Moisturizer Gel 200ml",
             "isPrimary": true,
             "order": 0
@@ -1378,7 +1378,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/sunshield-spf-50-sunscreen/600/400",
+            "url": "/images/products/sunshield-spf-50-sunscreen.svg",
             "altText": "SunShield SPF 50 Sunscreen",
             "isPrimary": true,
             "order": 0
@@ -1417,7 +1417,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/electric-sonic-toothbrush-5-modes/600/400",
+            "url": "/images/products/electric-sonic-toothbrush-5-modes.svg",
             "altText": "Electric Sonic Toothbrush 5 Modes",
             "isPrimary": true,
             "order": 0
@@ -1456,7 +1456,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/herbalroots-hair-oil-ayurvedic-200ml/600/400",
+            "url": "/images/products/herbalroots-hair-oil-ayurvedic-200ml.svg",
             "altText": "HerbalRoots Hair Oil Ayurvedic 200ml",
             "isPrimary": true,
             "order": 0
@@ -1495,7 +1495,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/nailart-gel-polish-kit-12-shades/600/400",
+            "url": "/images/products/nailart-gel-polish-kit-12-shades.svg",
             "altText": "NailArt Gel Polish Kit 12 Shades",
             "isPrimary": true,
             "order": 0
@@ -1534,7 +1534,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/aromaspa-essential-oils-set-of-6/600/400",
+            "url": "/images/products/aromaspa-essential-oils-set-of-6.svg",
             "altText": "AromaSpa Essential Oils Set of 6",
             "isPrimary": true,
             "order": 0
@@ -1573,7 +1573,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/flexband-resistance-bands-set-of-5/600/400",
+            "url": "/images/products/flexband-resistance-bands-set-of-5.svg",
             "altText": "FlexBand Resistance Bands Set of 5",
             "isPrimary": true,
             "order": 0
@@ -1612,7 +1612,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/progrip-yoga-mat-6mm-anti-skid/600/400",
+            "url": "/images/products/progrip-yoga-mat-6mm-anti-skid.svg",
             "altText": "ProGrip Yoga Mat 6mm Anti-Skid",
             "isPrimary": true,
             "order": 0
@@ -1651,7 +1651,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/adjustable-dumbbell-set-20kg/600/400",
+            "url": "/images/products/adjustable-dumbbell-set-20kg.svg",
             "altText": "Adjustable Dumbbell Set 20kg",
             "isPrimary": true,
             "order": 0
@@ -1690,7 +1690,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/hydrorun-sports-water-bottle-750ml/600/400",
+            "url": "/images/products/hydrorun-sports-water-bottle-750ml.svg",
             "altText": "HydroRun Sports Water Bottle 750ml",
             "isPrimary": true,
             "order": 0
@@ -1729,7 +1729,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/speedrope-digital-jump-rope/600/400",
+            "url": "/images/products/speedrope-digital-jump-rope.svg",
             "altText": "SpeedRope Digital Jump Rope",
             "isPrimary": true,
             "order": 0
@@ -1768,7 +1768,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/treklite-camping-tent-4-person/600/400",
+            "url": "/images/products/treklite-camping-tent-4-person.svg",
             "altText": "TrekLite Camping Tent 4 Person",
             "isPrimary": true,
             "order": 0
@@ -1807,7 +1807,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/cyclepro-helmet-lightweight/600/400",
+            "url": "/images/products/cyclepro-helmet-lightweight.svg",
             "altText": "CyclePro Helmet Lightweight",
             "isPrimary": true,
             "order": 0
@@ -1846,7 +1846,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/muscleroll-foam-roller-deep-tissue/600/400",
+            "url": "/images/products/muscleroll-foam-roller-deep-tissue.svg",
             "altText": "MuscleRoll Foam Roller Deep Tissue",
             "isPrimary": true,
             "order": 0
@@ -1885,7 +1885,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/badminton-pro-racket-carbon/600/400",
+            "url": "/images/products/badminton-pro-racket-carbon.svg",
             "altText": "Badminton Pro Racket Carbon",
             "isPrimary": true,
             "order": 0
@@ -1924,7 +1924,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/fitness-tracker-band-heart-rate/600/400",
+            "url": "/images/products/fitness-tracker-band-heart-rate.svg",
             "altText": "Fitness Tracker Band Heart Rate",
             "isPrimary": true,
             "order": 0
@@ -1963,7 +1963,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/atomic-habits-style-self-growth-guide/600/400",
+            "url": "/images/products/atomic-habits-style-self-growth-guide.svg",
             "altText": "Atomic Habits Style Self-Growth Guide",
             "isPrimary": true,
             "order": 0
@@ -2002,7 +2002,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/the-startup-playbook-business-guide/600/400",
+            "url": "/images/products/the-startup-playbook-business-guide.svg",
             "altText": "The Startup Playbook Business Guide",
             "isPrimary": true,
             "order": 0
@@ -2041,7 +2041,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/python-programming-complete-handbook/600/400",
+            "url": "/images/products/python-programming-complete-handbook.svg",
             "altText": "Python Programming Complete Handbook",
             "isPrimary": true,
             "order": 0
@@ -2080,7 +2080,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/indian-history-illustrated-edition/600/400",
+            "url": "/images/products/indian-history-illustrated-edition.svg",
             "altText": "Indian History Illustrated Edition",
             "isPrimary": true,
             "order": 0
@@ -2119,7 +2119,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/kids-story-collection-50-tales/600/400",
+            "url": "/images/products/kids-story-collection-50-tales.svg",
             "altText": "Kids Story Collection 50 Tales",
             "isPrimary": true,
             "order": 0
@@ -2158,7 +2158,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/yoga-mindfulness-daily-journal/600/400",
+            "url": "/images/products/yoga-mindfulness-daily-journal.svg",
             "altText": "Yoga & Mindfulness Daily Journal",
             "isPrimary": true,
             "order": 0
@@ -2197,7 +2197,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/finance-basics-investing-for-beginners/600/400",
+            "url": "/images/products/finance-basics-investing-for-beginners.svg",
             "altText": "Finance Basics Investing for Beginners",
             "isPrimary": true,
             "order": 0
@@ -2236,7 +2236,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/science-wonders-illustrated-encyclopedia/600/400",
+            "url": "/images/products/science-wonders-illustrated-encyclopedia.svg",
             "altText": "Science Wonders Illustrated Encyclopedia",
             "isPrimary": true,
             "order": 0
@@ -2275,7 +2275,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/cooking-masterclass-indian-recipes/600/400",
+            "url": "/images/products/cooking-masterclass-indian-recipes.svg",
             "altText": "Cooking Masterclass Indian Recipes",
             "isPrimary": true,
             "order": 0
@@ -2314,7 +2314,7 @@
         "status": "active",
         "images": [
           {
-            "url": "https://picsum.photos/seed/travel-india-coffee-table-book/600/400",
+            "url": "/images/products/travel-india-coffee-table-book.svg",
             "altText": "Travel India Coffee Table Book",
             "isPrimary": true,
             "order": 0

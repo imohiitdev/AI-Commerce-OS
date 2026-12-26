@@ -10,7 +10,7 @@ const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-
 const toProduct = (p, categoryId, brandId) => ({
   name: p.name, slug: p.slug, description: p.description, categoryId, brandId,
   basePrice: p.price * 100, currency: 'INR', status: 'active',
-  images: [{ url: `https://picsum.photos/seed/${p.slug}/600/400`, altText: p.name, isPrimary: true, order: 0 }],
+  images: [{ url: `/images/products/${p.slug}.svg`, altText: p.name, isPrimary: true, order: 0 }],
   variants: [{ sku: `DEMO-${p.slug.toUpperCase().slice(0, 24)}`, isDefault: true }],
   searchKeywords: p.keywords, ratingAverage: p.rating, ratingCount: p.ratingCount,
 });
