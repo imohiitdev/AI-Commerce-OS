@@ -46,4 +46,31 @@ export function reviewSummaryPrompt({ productName, reviews = [] }) {
   };
 }
 
-export default { productDescriptionPrompt, supportReplyPrompt, reviewSummaryPrompt };
+
+
+export function seoContentPrompt({ name, category, features = [], keywords = [] }) {
+  return { system: `You write SEO metadata for e-commerce products. ${FACTS_RULE} Reply with JSON only: {"title":string<=60,"metaDescription":string<=155,"slug":string,"keywords":[string]}.`,
+    prompt: [`Product: ${name}`, category?`Category: ${category}`:null, features.length?`Features: ${features.join('; ')}`:null, keywords.length?`Target keywords: ${keywords.join(', ')}`:null].filter(Boolean).join('\n') };
+}
+export function productTagsPrompt({ name, category, description = '' }) {
+  return { system: `You tag e-commerce products. ${FACTS_RULE} Reply with a JSON array of 5-10 short lowercase tags only.`,
+    prompt: `Product: ${name}\nCategory: ${category||'unknown'}\nDescription: ${description}` };
+}
+export function categorySuggestionPrompt({ name, description = '', categories = [] }) {
+  return { system: `You classify products into EXISTING store categories only. ${FACTS_RULE} Reply JSON only: {"category":string,"confidence":number,"reason":string}. Never invent a category outside the list.`,
+    prompt: `Product: ${name}\nDescription: ${description}\nExisting categories: ${categories.join(', ')}` };
+}
+export function translationPrompt({ text, targetLanguage, sourceLanguage = 'auto' }) {
+  return { system: 'You translate e-commerce copy faithfully. Preserve meaning, numbers, brand names and formatting. Output the translation only, no explanation.',
+    prompt: `Translate from ${sourceLanguage} to ${targetLanguage}:\n${text}` };
+}
+export function moderationPrompt({ text }) {
+  return { system: 'You moderate user-generated commerce content (reviews/comments). Reply JSON only: {"verdict":"allow|review|block","reasons":[string]}. Block hate, threats, explicit sexual content, scams and personal data. Flag spam and profanity for review.',
+    prompt: `Content:\n${text}` };
+}
+export function chatPrompt({ message, history = [], storeName = 'our store', catalogContext = '' }) {
+  const turns = history.slice(-10).map(h=>`${h.role}: ${h.content}`).join('\n');
+  return { system: `You are the shopping assistant for ${storeName}. Help customers find products and answer store questions. ${FACTS_RULE} If you do not know, say so and offer human support. Never take payment details in chat.`,
+    prompt: [catalogContext?`Catalog context:\n${catalogContext}`:null, turns?`Conversation:\n${turns}`:null, `customer: ${message}`, 'assistant:'].filter(Boolean).join('\n') };
+}
+export default { productDescriptionPrompt, supportReplyPrompt, reviewSummaryPrompt, seoContentPrompt, productTagsPrompt, categorySuggestionPrompt, translationPrompt, moderationPrompt, chatPrompt };

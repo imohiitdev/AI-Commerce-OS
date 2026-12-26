@@ -92,3 +92,6 @@ established:
   code, not silently working around it
 - No modification of a completed module unless a critical defect is found,
   and any such fix fully documented in the implementation log
+
+### Sprint 12 — AI Commerce Features ✅ Complete (0.13.0)
+- SEO, tags, category, translation, moderation, chat; prompt registry, usage tracking, retry/timeout

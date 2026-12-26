@@ -45,4 +45,15 @@ export const recommendations = asyncHandler(async (req, res) => {
   sendSuccess(res, HTTP_STATUS.OK, ranked);
 });
 
-export default { getStatus, productDescription, supportReply, reviewSummary, recommendations };
+
+
+const handler = (fn) => asyncHandler(async (req, res) => sendSuccess(res, HTTP_STATUS.OK, await fn(req.body)));
+export const seoContent = handler(aiService.generateSeoContent);
+export const productTags = handler(aiService.generateProductTags);
+export const categorySuggestion = handler(aiService.suggestCategory);
+export const translation = handler(aiService.translateText);
+export const moderation = handler(aiService.moderateContent);
+export const chat = handler(aiService.chat);
+export const usage = asyncHandler(async (req, res) => sendSuccess(res, HTTP_STATUS.OK, aiService.usageSummary()));
+export const prompts = asyncHandler(async (req, res) => sendSuccess(res, HTTP_STATUS.OK, aiService.listPrompts()));
+export default { getStatus, productDescription, supportReply, reviewSummary, recommendations, seoContent, productTags, categorySuggestion, translation, moderation, chat, usage, prompts };

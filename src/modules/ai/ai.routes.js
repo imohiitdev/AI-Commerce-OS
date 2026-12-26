@@ -6,7 +6,8 @@ import { ROLES } from '../auth/auth.types.js';
 import {
   productDescriptionValidators,
   supportReplyValidators,
-  productIdParamValidators,
+  productIdParamValidators, seoValidators, tagsValidators, categoryValidators,
+  translationValidators, moderationValidators, chatValidators,
 } from './ai.validators.js';
 
 /**
@@ -28,5 +29,15 @@ router.post(
 router.post('/support-reply', authenticate, validate(supportReplyValidators), aiController.supportReply);
 router.get('/products/:productId/review-summary', validate(productIdParamValidators), aiController.reviewSummary);
 router.get('/products/:productId/recommendations', validate(productIdParamValidators), aiController.recommendations);
+
+const admin = [authenticate, requireRole(ROLES.ADMIN)];
+router.post('/seo-content', ...admin, validate(seoValidators), aiController.seoContent);
+router.post('/product-tags', ...admin, validate(tagsValidators), aiController.productTags);
+router.post('/category-suggestion', ...admin, validate(categoryValidators), aiController.categorySuggestion);
+router.post('/translate', authenticate, validate(translationValidators), aiController.translation);
+router.post('/moderate', authenticate, validate(moderationValidators), aiController.moderation);
+router.post('/chat', authenticate, validate(chatValidators), aiController.chat);
+router.get('/usage', ...admin, aiController.usage);
+router.get('/prompts', ...admin, aiController.prompts);
 
 export default router;

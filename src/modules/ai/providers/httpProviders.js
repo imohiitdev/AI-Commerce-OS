@@ -27,11 +27,11 @@ export function createClaudeProvider({ apiKey, model, fetchImpl } = {}) {
     name: 'claude',
     model,
     isConfigured: () => Boolean(apiKey),
-    async complete({ system, prompt, maxTokens = 600 }) {
+    async complete({ system, prompt, maxTokens = 600, timeoutMs }) {
       const data = await postJson('https://api.anthropic.com/v1/messages', {
         headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
         body: { model, max_tokens: maxTokens, system, messages: [{ role: 'user', content: prompt }] },
-        fetchImpl,
+        fetchImpl, timeoutMs,
       });
       const text = (data.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
       return { text, provider: 'claude', model, usage: data.usage || null };
@@ -44,7 +44,7 @@ export function createOpenAiProvider({ apiKey, model, fetchImpl } = {}) {
     name: 'openai',
     model,
     isConfigured: () => Boolean(apiKey),
-    async complete({ system, prompt, maxTokens = 600 }) {
+    async complete({ system, prompt, maxTokens = 600, timeoutMs }) {
       const data = await postJson('https://api.openai.com/v1/chat/completions', {
         headers: { authorization: `Bearer ${apiKey}` },
         body: {
@@ -55,7 +55,7 @@ export function createOpenAiProvider({ apiKey, model, fetchImpl } = {}) {
             { role: 'user', content: prompt },
           ],
         },
-        fetchImpl,
+        fetchImpl, timeoutMs,
       });
       return {
         text: data.choices?.[0]?.message?.content || '',
@@ -72,7 +72,7 @@ export function createGeminiProvider({ apiKey, model, fetchImpl } = {}) {
     name: 'gemini',
     model,
     isConfigured: () => Boolean(apiKey),
-    async complete({ system, prompt, maxTokens = 600 }) {
+    async complete({ system, prompt, maxTokens = 600, timeoutMs }) {
       const data = await postJson(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
         {
@@ -82,7 +82,7 @@ export function createGeminiProvider({ apiKey, model, fetchImpl } = {}) {
             contents: [{ parts: [{ text: prompt }] }],
             generationConfig: { maxOutputTokens: maxTokens },
           },
-          fetchImpl,
+          fetchImpl, timeoutMs,
         },
       );
       const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
@@ -96,7 +96,7 @@ export function createOllamaProvider({ baseUrl = 'http://localhost:11434', model
     name: 'ollama',
     model,
     isConfigured: () => Boolean(baseUrl),
-    async complete({ system, prompt }) {
+    async complete({ system, prompt, timeoutMs }) {
       const data = await postJson(`${baseUrl.replace(/\/$/, '')}/api/chat`, {
         body: {
           model,
@@ -106,7 +106,7 @@ export function createOllamaProvider({ baseUrl = 'http://localhost:11434', model
             { role: 'user', content: prompt },
           ],
         },
-        fetchImpl,
+        fetchImpl, timeoutMs,
       });
       return { text: data.message?.content || '', provider: 'ollama', model, usage: null };
     },

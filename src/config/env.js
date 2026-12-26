@@ -55,6 +55,8 @@ const envSchema = z
     OPENAI_API_KEY: z.string().optional(),
     GEMINI_API_KEY: z.string().optional(),
     OLLAMA_BASE_URL: z.string().url().default('http://localhost:11434'),
+    AI_TIMEOUT_MS: z.coerce.number().int().positive().default(30000),
+    AI_MAX_RETRIES: z.coerce.number().int().min(0).max(5).default(2),
     N8N_WEBHOOK_SECRET: z.string().optional(),
 
     SMTP_HOST: z.string().optional(),
@@ -202,6 +204,8 @@ export const config = Object.freeze({
     openaiApiKey: parsed.OPENAI_API_KEY,
     geminiApiKey: parsed.GEMINI_API_KEY,
     ollamaBaseUrl: parsed.OLLAMA_BASE_URL,
+    timeoutMs: parsed.AI_TIMEOUT_MS,
+    maxRetries: parsed.AI_MAX_RETRIES,
   },
 
   n8n: {

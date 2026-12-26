@@ -20,6 +20,12 @@ export const AI_TASKS = Object.freeze({
   PRODUCT_DESCRIPTION: 'product-description',
   SUPPORT_REPLY: 'support-reply',
   REVIEW_SUMMARY: 'review-summary',
+  SEO_CONTENT: 'seo-content',
+  PRODUCT_TAGS: 'product-tags',
+  CATEGORY_SUGGESTION: 'category-suggestion',
+  TRANSLATION: 'translation',
+  MODERATION: 'moderation',
+  CHAT: 'chat',
 });
 
 export const DEFAULT_MODELS = Object.freeze({

@@ -91,3 +91,43 @@ describe('recommendation scoring', () => {
     assert.ok(ranked[0].reasons.includes('same category'));
   });
 });
+
+describe('Sprint 12 remaining AI features', () => {
+  it('seo/tags/category fall back deterministically with mock', async () => {
+    aiService.__setAiProviderForTests(null);
+    const seo = await aiService.generateSeoContent({ name: 'Leather Running Shoes', category: 'Footwear' });
+    assert.equal(seo.seo.slug, 'leather-running-shoes');
+    assert.ok(seo.seo.metaDescription.length <= 155);
+    assert.equal(seo.promptVersion, '1.0.0');
+    const tags = await aiService.generateProductTags({ name: 'Leather Running Shoes', category: 'Footwear' });
+    assert.ok(tags.tags.includes('leather'));
+    const cat = await aiService.suggestCategory({ name: 'Running Shoes', categories: ['Footwear Shoes', 'Kitchen'] });
+    assert.equal(cat.category, 'Footwear Shoes');
+  });
+  it('translation and chat run via provider', async () => {
+    const t = await aiService.translateText({ text: 'Hello', targetLanguage: 'Hindi' });
+    assert.ok(t.text.length > 0);
+    const c = await aiService.chat({ message: 'Shoes dikhao' });
+    assert.equal(c.task, 'chat');
+  });
+  it('moderation blocks personal data locally, reviews unparseable AI verdict', async () => {
+    const blocked = await aiService.moderateContent({ text: 'call me on 9876543210 please' });
+    assert.equal(blocked.verdict, 'block');
+    const ok = await aiService.moderateContent({ text: 'Great product, loved it' });
+    assert.equal(ok.verdict, 'review');
+  });
+  it('retries transient provider failures and records usage', async () => {
+    let calls = 0;
+    aiService.__setAiProviderForTests({ name: 'flaky', model: 'm', complete: async () => {
+      calls += 1; if (calls < 3) throw new Error('transient');
+      return { text: 'done', provider: 'flaky', model: 'm', usage: { input_tokens: 10, output_tokens: 5 } };
+    }});
+    const r = await aiService.chat({ message: 'hi' });
+    assert.equal(r.attempts, 3);
+    assert.equal(r.usage.totalTokens, 15);
+    assert.equal(r.usage.estimated, false);
+    aiService.__setAiProviderForTests(null);
+    assert.ok(aiService.usageSummary().totals.calls >= 1);
+    assert.ok(aiService.listPrompts().some((p) => p.task === 'chat' && p.version === '1.0.0'));
+  });
+});

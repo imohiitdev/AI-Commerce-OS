@@ -224,3 +224,7 @@ pre-1.0.
 - Health check endpoint
 - ESLint/Prettier configuration and module-boundary enforcement rule
 - Docker and Docker Compose setup
+
+## 0.13.0 — Sprint 12 complete
+- AI features: SEO content, product tags, category suggestion (existing categories only), translation, content moderation (local rules + AI), AI chat
+- Sprint 11 foundation completed: versioned prompt registry, token-usage tracking (`GET /api/v1/ai/usage`), retry with backoff + per-call timeout (`AI_TIMEOUT_MS`, `AI_MAX_RETRIES`)
