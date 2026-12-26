@@ -132,6 +132,8 @@ export function toProductDto(productDoc) {
       isDefault: v.isDefault,
     })),
     searchKeywords: productDoc.searchKeywords || [],
+    ratingAverage: productDoc.ratingAverage ?? 0,
+    ratingCount: productDoc.ratingCount ?? 0,
     createdAt: productDoc.createdAt ? productDoc.createdAt.toISOString() : undefined,
     updatedAt: productDoc.updatedAt ? productDoc.updatedAt.toISOString() : undefined,
   };

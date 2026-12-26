@@ -56,12 +56,13 @@ Sprint 10 Feature 4 entry for the full detail.
   — Deployment & Monitoring" — see that entry below, refined to cover
   only what this sprint didn't
 
-### Sprint 11 — Reviews & Ratings
+### Sprint 11 — Reviews & Ratings ✅ Complete
 - Product reviews tied to verified purchases (via Orders)
-- Rating aggregation on products
+- Rating aggregation on products, helpful votes, admin moderation
 
-### Sprint 12 — AI Gateway
-- Claude API integration for AI-assisted commerce features
+### Sprint 12 — AI Gateway ✅ Complete
+- Provider-agnostic AI layer (Claude / OpenAI / Gemini / Ollama / offline mock)
+- Product descriptions, support-reply drafts, review summaries, recommendations
 
 ### Sprint 13 — Automation Gateway (n8n / Zapier)
 - Webhook-based workflow automation hooks

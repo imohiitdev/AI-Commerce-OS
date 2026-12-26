@@ -49,6 +49,12 @@ const envSchema = z
     CLOUDINARY_API_KEY: z.string().optional(),
     CLOUDINARY_API_SECRET: z.string().optional(),
     CLAUDE_API_KEY: z.string().optional(),
+    // --- Sprint 12: AI Gateway ---
+    AI_PROVIDER: z.enum(['mock', 'claude', 'openai', 'gemini', 'ollama']).default('mock'),
+    AI_MODEL: z.string().optional(),
+    OPENAI_API_KEY: z.string().optional(),
+    GEMINI_API_KEY: z.string().optional(),
+    OLLAMA_BASE_URL: z.string().url().default('http://localhost:11434'),
     N8N_WEBHOOK_SECRET: z.string().optional(),
 
     SMTP_HOST: z.string().optional(),
@@ -187,6 +193,15 @@ export const config = Object.freeze({
 
   claude: {
     apiKey: parsed.CLAUDE_API_KEY,
+  },
+
+  ai: {
+    provider: parsed.AI_PROVIDER,
+    model: parsed.AI_MODEL,
+    claudeApiKey: parsed.CLAUDE_API_KEY,
+    openaiApiKey: parsed.OPENAI_API_KEY,
+    geminiApiKey: parsed.GEMINI_API_KEY,
+    ollamaBaseUrl: parsed.OLLAMA_BASE_URL,
   },
 
   n8n: {

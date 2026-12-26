@@ -38,6 +38,8 @@ This project is built incrementally, sprint by sprint, with each sprint's scope,
 - **Shopping Cart** — add/update/remove items, automatic live-price total calculation, inventory validation before every change, one cart per user
 - **Order Management** — order creation from cart, unique order number generation, frozen product/price/address snapshots at the moment of purchase, a validated order status workflow, customer order history, admin order management
 - **Payment Processing** — idempotent payment intent creation and confirmation, a provider-agnostic Mock Payment Gateway (Stripe-ready architecture), full success/failure reconciliation with Orders and Inventory (successful payment → order paid; failed payment → order cancelled + inventory restored), an append-only payment audit trail, and payment history
+- **Reviews & Ratings** (Sprint 11) — verified-purchase-only reviews tied to real orders, one review per buyer per product, rating aggregation denormalised onto products, helpful votes, admin moderation
+- **AI Gateway** (Sprint 12) — provider-agnostic AI layer (Claude / OpenAI / Gemini / Ollama / offline mock) over plain HTTPS with no vendor SDKs: AI product descriptions, customer-support reply drafts, honest review summaries, and catalog recommendations scored from real products (never invented). Facts-only prompt guardrails: the model may never invent prices, stock, or policies. Works with zero API keys via the mock provider
 - **Event-Driven Notification Platform** — an internal Event Bus (publish/subscribe with per-subscriber failure isolation) decoupling business modules from notification delivery entirely; a multi-channel-ready Notification Platform (Email live via NodeMailer, architected for SMS/WhatsApp/Push/Slack/Discord/Webhooks/Teams); 8 reusable templates; queue-ready synchronous delivery with automatic retry and full history; customer and admin HTTP views; all 9 in-scope business events (registration, email verification, password reset, order created/cancelled, payment succeeded/failed, low stock, inventory restored) genuinely wired end-to-end
 - **Production Readiness & Platform Hardening** — schema-validated environment configuration with production-only strictness; `AsyncLocalStorage`-based correlation ID propagation into every log call, including business logic; global and auth-specific rate limiting; a full Helmet/CORS/HTTP configuration security review; `/health/live`, `/health/ready`, and Prometheus-format `/metrics` endpoints; a Redis-ready cache abstraction; hardened graceful shutdown with idempotent, timeout-guarded cleanup; a reviewed and updated Docker setup; and project-specific deployment, performance, and security checklists
 
@@ -242,3 +244,24 @@ See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for coding standards, commit conventi
 ## License
 
 Released under the [MIT License](./LICENSE).
+
+
+## AI Gateway & Reviews API (Sprints 11–12)
+
+| Endpoint | Auth | Description |
+|---|---|---|
+| `GET /api/v1/ai/status` | public | Active AI provider/model (mock fallback shown honestly) |
+| `POST /api/v1/ai/product-description` | admin | Generate a product description from name/category/features |
+| `POST /api/v1/ai/support-reply` | user | Draft a customer-support reply |
+| `GET /api/v1/ai/products/:productId/review-summary` | public | AI summary of published reviews |
+| `GET /api/v1/ai/products/:productId/recommendations` | public | Ranked related products with reasons |
+| `GET /api/v1/reviews/products/:productId` | public | Published reviews + rating summary/distribution |
+| `POST /api/v1/reviews` | user | Create a verified-purchase review |
+| `GET /api/v1/reviews/mine` | user | My reviews |
+| `PATCH/DELETE /api/v1/reviews/:id` | owner | Edit/delete own review |
+| `POST /api/v1/reviews/:id/helpful` | user | Mark a review helpful (once) |
+| `PATCH /api/v1/admin/reviews/:id/visibility` | admin | Publish/hide a review |
+
+Set `AI_PROVIDER=claude|openai|gemini|ollama` plus the matching API key
+to go live; with no key the gateway runs on the deterministic offline
+mock, so the whole API works and is testable with zero spend.

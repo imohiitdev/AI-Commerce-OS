@@ -7,6 +7,23 @@ and this project follows sprint-based versioning (each completed sprint bumps
 the minor version) rather than strict [Semantic Versioning](https://semver.org/)
 pre-1.0.
 
+## [0.12.0] — AI Gateway (Sprint 12) + Reviews & Ratings (Sprint 11)
+
+### Added
+- AI Gateway: provider-agnostic AI layer (Claude / OpenAI / Gemini /
+  Ollama / deterministic offline mock) over plain HTTPS, no vendor
+  SDKs; safe mock fallback when the chosen provider has no key
+- AI endpoints: product descriptions (admin), support-reply drafts,
+  review summaries, catalog recommendations scored from real products
+  with reasons; facts-only prompt guardrails (never invent prices,
+  stock, delivery dates, or policies); provider failures surface as
+  503 without leaking upstream detail
+- Reviews & Ratings: verified-purchase-only reviews tied to real
+  orders, one review per buyer per product (unique index), rating
+  aggregation denormalised onto Product (`ratingAverage`/`ratingCount`),
+  helpful votes, owner edit/delete, admin publish/hide moderation
+- 17 new unit tests (170 total, all passing)
+
 ## [0.10.0] — Production Readiness & Platform Hardening
 
 ### Added

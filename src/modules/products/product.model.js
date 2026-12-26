@@ -126,6 +126,10 @@ const productSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    // Sprint 11: denormalised review aggregate, maintained by
+    // review.repository.syncProductRating on every review mutation.
+    ratingAverage: { type: Number, default: 0, min: 0, max: 5 },
+    ratingCount: { type: Number, default: 0, min: 0 },
   },
   {
     timestamps: true,
